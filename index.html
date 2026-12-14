@@ -318,9 +318,12 @@ const LOOKS={
  mom:{skin:'#e9b48c',hair:'#5a3a22',st:'long',shirt:'#8aa6b8',adult:1},
  rina:{skin:'#f0c39c',hair:'#b9b2a6',st:'bun',shirt:'#a98bd6',adult:1},
  bff:{m:{skin:'#f2c9a3',hair:'#c8752f',st:'short',shirt:'#9b7bff'},f:{skin:'#f2c9a3',hair:'#c8752f',st:'long',shirt:'#9b7bff'}},
- ron:{skin:'#8d5a3b',hair:'#111',st:'curly',shirt:'#ff8c42'}
+ ron:{skin:'#8d5a3b',hair:'#111',st:'curly',shirt:'#ff8c42'},
+ yael:{skin:'#eab890',hair:'#4a2a18',st:'long',shirt:'#5cc8ff'},
+ adi:{skin:'#d9a07a',hair:'#1a1a1a',st:'pony',shirt:'#c7a6ff'},
+ anon:{skin:'#999',hair:'#333',st:'buzz',shirt:'#7a7a7a'}
 };
-const NAMES={you:`{אתה|את}`,friend:`{עומר|נועה}`,daniel:`דניאל`,yoav:`יואב`,maya:`מאיה`,mom:`אמא`,rina:`רינה, היועצת`,bff:`{גיא|ליה}`,ron:`רון`};
+const NAMES={you:`{אתה|את}`,friend:`{עומר|נועה}`,daniel:`דניאל`,yoav:`יואב`,maya:`מאיה`,mom:`אמא`,rina:`רינה, היועצת`,bff:`{גיא|ליה}`,ron:`רון`,yael:`יעל`,adi:`עדי`,anon:`@הסודות_של_ו1`};
 
 const CH1={
  id:1,start:'c1_intro',
@@ -882,10 +885,267 @@ const TAKE2={
 };
 const EXTRA2=F=>F.d3==='confront'?`מה שנאמר בכעס היה אמיתי, אבל לא כל האמת. מתחת לכעס היו עלבון, פחד וקנאה. כשמזהים אותם, אפשר לדבר עליהם במקום להתפרץ.`:F.d2==='gossip'?`לדבר על מישהו במקום לדבר איתו נותן הקלה לרגע, אבל משאיר את הבעיה במקומה.`:(F.d1==='sarc'||F.d2==='cold')?`רגש הוא אמיתי, אבל הפרשנות שגרמה לו (״החליפו אותי״) לא בהכרח נכונה.`:`לפעמים מה שנראה כמו ״הוא התרחק ממני״ הוא בעצם ״קורה לו משהו שעוד אין לו מילים בשבילו״.`;
 
+const CH3={
+ id:3,start:'c3_intro',
+ endings:{heavy:'הסוד הכבד',together:'ביחד אל היועצת',broken:'הסוד שנשבר',war:'מלחמה ברשת'},
+ nodes:{
+ c3_intro:{type:'scene',place:'yard',where:`בדרך הביתה, יום שני`,cast:['you','yael'],beats:[
+  ['n',`יעל ו{אתה|את} הולכים יחד הביתה כמעט כל יום. בדרך כלל היא לא מפסיקה לדבר.`],
+  ['n',`היום היא שותקת כבר שלושה רחובות.`,null,'yael','w'],
+  ['yael',`אני צריכה לספר לך משהו.`,'w'],
+  ['yael',`אבל {תבטיח|תבטיחי} שאתה לא מספר לאף אחד. אף אחד.`.replace('שאתה לא מספר','{שאתה לא מספר|שאת לא מספרת}'),'s'],
+  ['t',`היא אף פעם לא ביקשה ככה. מה קרה?`,'t']
+ ],dec:'ההבטחה',q:`מה {אתה עונה|את עונה}?`,choices:[
+  {t:`״{מבטיח|מבטיחה}. מה קרה?״`,set:{d1:'promise'},tr:1,sk:['decide'],
+   cons:`הבטחת ליעל לשמור את הסוד, עוד לפני שידעת מה הוא.`,
+   fb:{why:`רצית שהיא תרגיש בטוחה לספר. חברים שומרים סודות, נכון?`,gain:`יעל נפתחה מיד. היא מרגישה שיש לה על מי לסמוך.`,cost:`הבטחת משהו בלי לדעת מה הוא. מה יקרה אם הסוד יתברר כמסוכן?`,others:`ליעל ההבטחה הזאת היא כמו קיר שמגן עליה. היא תסמוך עליה מאוד.`,alt:`אפשר להבטיח ״אני לא אספר סתם״, ולהשאיר מקום למצב שבו צריך עזרה.`},next:'c3_i_promise'},
+  {t:`״{מבטיח|מבטיחה}. אלא אם זה משהו שמסכן אותך.״`,set:{d1:'cond'},tr:1,sk:['decide','facts'],
+   cons:`הבטחת לשמור סוד, חוץ ממצב של סכנה. יעל היססה וסיפרה רק חלק.`,
+   fb:{why:`רצית להיות {חבר אמין|חברה אמינה} וגם כנ{ה|ה} לגבי הגבולות שלך.`.replace('כנ{ה|ה}','{כן|כנה}'),gain:`יעל יודעת מראש על מה {אתה יכול|את יכולה} להבטיח. אין הפתעות.`,cost:`התנאי יכול להבהיל. היא עלולה לספר פחות ממה שקורה באמת.`,others:`יעל אולי {תרגיש|תרגיש} ש{אתה|את} לא לגמרי איתה, ואולי דווקא תעריך את הכנות.`.replace('{תרגיש|תרגיש}','תרגיש'),alt:`אפשר להסביר למה התנאי קיים: ״כי אכפת לי ממך, לא כי אני רוצה לספר.״`},next:'c3_i_cond'},
+  {t:`״אני לא יכול להבטיח לפני שאני יודע מה זה.״`.replace('יכול להבטיח לפני שאני יודע','{יכול להבטיח לפני שאני יודע|יכולה להבטיח לפני שאני יודעת}'),set:{d1:'no'},tr:0,sk:['decide'],
+   cons:`לא הסכמת להבטיח מראש. יעל נסגרה, ושלחה לך הכול רק למחרת בלילה.`,
+   fb:{why:`כנות: לא רצית להבטיח משהו שאולי לא {תוכל|תוכלי} לקיים.`,gain:`לא נכנסת להבטחה שעלולה להיות בעייתית.`,cost:`יעל צריכה עכשיו להחליט לבד אם לספר, דווקא כשהכי קשה לה.`,others:`ליעל זה יכול להרגיש כמו דלת שנסגרה בדיוק כשהיא אזרה אומץ.`,alt:`אפשר לשלב: ״אני כאן ואני רוצה לשמוע. אני מבטיח/ה לא לעשות שום דבר בלי לדבר איתך קודם.״`.replace('מבטיח/ה','{מבטיח|מבטיחה}')},next:'c3_i_no'}
+ ]},
+ c3_i_promise:{type:'scene',place:'yard',where:`בדרך הביתה`,cast:['you','yael'],beats:[
+  ['yael',`יש חשבון אינסטגרם. ״הסודות של ו׳1״. אף אחד לא יודע מי מפעיל אותו.`,'w'],
+  ['yael',`הוא מעלה תמונות שלי. עם כיתובים. וכל ערב הוא שולח לי הודעות.`,'s'],
+  ['yael',`אני אשלח לך בערב. רק... אל תגיד לאף אחד.`.replace('תגיד','{תגיד|תגידי}'),'s']
+ ],next:'c3_chat'},
+ c3_i_cond:{type:'scene',place:'yard',where:`בדרך הביתה`,cast:['you','yael'],beats:[
+  ['yael',`...אז אולי עדיף שלא.`,'w'],
+  ['n',`עוד רחוב של שתיקה.`],
+  ['yael',`טוב. יש חשבון אינסטגרם שצוחק עליי. זה הכול. זה לא ״מסוכן״.`,'f'],
+  ['t',`״זה הכול״? היא לא נשמעת כמו מישהי שזה ״הכול״ בשבילה.`,'t']
+ ],next:'c3_chat'},
+ c3_i_no:{type:'scene',place:'yard',where:`בדרך הביתה`,cast:['you','yael'],beats:[
+  ['yael',`...שכח מזה. זה לא חשוב.`.replace('שכח','{שכח|שכחי}'),'a'],
+  ['n',`היא האיצה את הצעד ונכנסה הביתה בלי להגיד שלום.`],
+  ['n',`למחרת, 23:40. הטלפון רטט.`]
+ ],next:'c3_chat'},
+
+ c3_chat:{type:'chat',group:'יעל',av:'yael',sub:'מחוברת',msgs:[
+  F=>F.d1!=='no'&&['sys',`באותו ערב`],
+  ['yael',`זה החשבון`],
+  ['yael',`צילום מסך`,{img:`״כשאת חושבת שאת יפה 🤡״`,pic:'yael'}],
+  ['yael',`ועוד אחד. זה מהטיול השנתי`,{img:`״מי הזמין אותה בכלל??״`,pic:'yael'}],
+  ['yael',`ובהודעות הוא כותב לי ״כולם שונאים אותך״. כל ערב.`],
+  F=>F.d1==='no'&&['yael',`לא הייתי צריכה להגיד לך בהתחלה ״שכח מזה״. אני פשוט לא יודעת מה לעשות`],
+  ['yael',`אל {תגיד|תגידי} לאף אחד, בסדר? אם ההורים שלי יידעו, הם ייקחו לי את הטלפון. ואז אני לא אדע מה הוא כותב עליי`],
+  ['t',`הבטן שלי מתכווצת. מי עושה דבר כזה?`,'a']
+ ],dec:'ההודעה בלילה',q:`מה {אתה עונה|את עונה} ליעל?`,choices:[
+  {t:`״בסדר. אני איתך, ולא אספר.״`,reply:`בסדר. אני איתך, ולא אספר.`,set:{d2:'keep'},tr:1,sk:['decide','empathy'],
+   cons:`הרגעת את יעל והבטחת לא לספר.`,
+   fb:{why:`יעל מפחדת, ורצית קודם כול שהיא תרגיש שהיא לא לבד.`,gain:`ביטחון ואמון. יעל יודעת שיש מישהו לצידה.`,cost:`הפגיעה ממשיכה, ושניכם לבד מולה.`,others:`ליעל זו הקלה עצומה. אבל מי שמפעיל את החשבון ממשיך בלי שום הפרעה.`,alt:`אפשר להיות {איתה|איתה} וגם לפתוח פתח: ״אני לא אספר בלי לדבר איתך קודם.״`.replace('{איתה|איתה}','איתה')},next:'c3_d2_keep'},
+  {t:`״מה אם נספר ביחד למישהו שאת סומכת עליו? לא חייב להיות להורים.״`,reply:`מה אם נספר ביחד למישהו שאת סומכת עליו? לא חייב להיות להורים`,set:{d2:'suggest'},tr:1,sk:['decide','comm'],
+   cons:`הצעת ליעל לספר ביחד למבוגר שהיא סומכת עליו. היא אמרה ״אולי״.`,
+   fb:{why:`הבנת שזה גדול מכדי להתמודד לבד, אבל רצית לכבד את הפחד שלה.`,gain:`השארת את ההחלטה בידיים של יעל, והראית לה שיש דרך שלישית.`,cost:`יעל עלולה לחשוש {שאתה לוחץ|שאת לוחצת} עליה, ולספר לך פחות.`,others:`ליעל ״ביחד״ זו מילה חשובה. הפחד הוא לא רק מהעונש. הוא מללכת לבד.`,alt:`אפשר לשאול: ״ממה הכי מפחיד אותך שיקרה אם מבוגר יידע?״ ולחפש פתרון לפחד הזה.`},next:'c3_d2_suggest'},
+  {t:`״בואי נגלה מי זה ונחזיר לו.״`,reply:`בואי נגלה מי זה ונחזיר לו. אני כבר אמצא אותו`,set:{d2:'hunt',hurt:1},tr:0,sk:['decide'],
+   cons:`הצעת לגלות מי מפעיל את החשבון ולהחזיר לו. יעל נבהלה.`,
+   fb:{why:`כעס. כשפוגעים במישהו שאוהבים, הרצון להגן הופך לרצון לנקום.`,gain:`יעל שומעת {שאתה|שאת} בצד שלה, בלי ספק.`,cost:`״להחזיר״ ברשת הופך מהר למלחמה. ויעל עלולה להיפגע עוד יותר.`,others:`יעל אולי מפחדת שהמצב יחמיר, ושעכשיו גם {אתה|את} {תיפגע|תיפגעי}.`,alt:`אפשר לכוון את הכעס לפעולה בטוחה: לשמור צילומי מסך ולחשוב יחד למי פונים.`},next:'c3_d2_hunt'}
+ ]},
+ c3_d2_keep:{type:'chat',cont:1,group:'יעל',msgs:[
+  ['yael',`תודה 🤍 רק את{ה|ה} יודע{|ת}`.replace('את{ה|ה} יודע{|ת}','{אתה יודע|את יודעת}')],
+  ['yael',`לילה`],
+  ['t',`״רק {אתה יודע|את יודעת}״. זה מרגיש כמו מתנה. וגם כמו משקולת.`,'w']
+ ],next:'c3_sort'},
+ c3_d2_suggest:{type:'chat',cont:1,group:'יעל',msgs:[
+  ['yael',`אולי`],
+  ['yael',`לא עכשיו. תן לי לחשוב`.replace('תן','{תן|תני}')],
+  ['t',`״אולי״ זה לא ״לא״.`,'t']
+ ],next:'c3_sort'},
+ c3_d2_hunt:{type:'chat',cont:1,group:'יעל',msgs:[
+  ['yael',`לא!! אל תעשה כלום`.replace('תעשה','{תעשה|תעשי}')],
+  ['yael',`אם הוא יידע שסיפרתי, זה יהיה עוד יותר גרוע`],
+  ['yael',`{הבטחת|הבטחת} שאתה איתי. אז תהיה איתי, לא תעשה מלחמות`.replace('שאתה איתי. אז תהיה איתי, לא תעשה','{שאתה איתי. אז תהיה איתי, לא תעשה|שאת איתי. אז תהיי איתי, לא תעשי}')],
+  ['t',`רציתי להגן עליה. במקום זה הבהלתי אותה.`,'s']
+ ],next:'c3_sort'},
+
+ c3_sort:{type:'sort',title:`איזה סוד שומרים?`,cats:{keep:'אפשר לשמור',share:'צריך מבוגר'},
+  legend:[['אפשר לשמור','סוד פרטי שלא מסכן אף אחד.'],['צריך מבוגר','סוד שבזמן שהוא נשמר, מישהו נשאר בסכנה או לבד מול פגיעה.']],
+  intro:`לא כל הסודות אותו דבר. מיינו: איזה סוד של חבר או חברה אפשר לשמור, ואיזה צריך לשתף בו מבוגר?`,
+  items:[
+   {t:`חבר מאוהב במישהי מהכיתה.`,a:'keep',why:`סוד פרטי שלא מסכן אף אחד. שומרים אותו.`},
+   {t:`חברה קיבלה ציון נמוך ומתביישת בו.`,a:'keep',why:`פרטי ולא מסוכן. היא תחליט אם לספר.`},
+   {t:`חשבון אנונימי שולח לחברה ״כולם שונאים אותך״ כל ערב.`,a:'share',why:`פגיעה שחוזרת ונמשכת היא לא סוד פרטי. זה מצב שצריך עזרה כדי לעצור.`},
+   {t:`חבר אמר שהוא לא רוצה לבוא לבית הספר יותר, אף פעם.`,a:'share',why:`כשמישהו כבר לא רוצה לבוא, המצוקה גדולה. מבוגר צריך לדעת.`},
+   {t:`לחברה יש חשבון מעריצים סודי לזמרת שהיא אוהבת.`,a:'keep',why:`זה עניין שלה. אין כאן שום סכנה.`},
+   {t:`מישהו כתב לחבר ״אנחנו יודעים איפה אתה גר״.`,a:'share',why:`איום, גם אם נכתב ״בצחוק״, הוא בדיוק מה שמבוגרים צריכים לדעת.`}
+  ],outro:`סוד שמגן על פרטיות שומרים. סוד שמגן על מי שפוגע, לא. השאלה החשובה: האם השמירה על הסוד משאירה מישהו בסכנה, או לבד מול פגיעה?`,next:'c3_school'},
+
+ c3_school:{type:'scene',place:'class',where:`בכיתה, יום רביעי`,cast:['yael'],beats:[
+  ['n',`עברו יומיים. יעל עדיין באה לבית הספר, אבל משהו בה השתנה.`,null,'yael','s']
+ ],next:'c3_detect'},
+ c3_detect:{type:'detect',who:'yael',title:`{בלש|בלשית} רגשות`,btn:`להמשיך בסיפור`,
+  intro:`הסתכלו על יעל. מה ייתכן שהיא מרגישה עכשיו? בחרו את כל מה שנראה לכם אפשרי.`,
+  clues:[`יושבת עם קפוצ׳ון על הראש, גם כשחם בכיתה.`,`בהפסקה נשארת בכיתה, ולא יוצאת לחצר כמו תמיד.`,`לא נגעה בכריך. כבר יומיים.`,`כל פעם שהטלפון שלה רוטט, היא קופצת.`],
+  emo:['פחד','בושה','עצב','בדידות','חוסר אונים','שעמום','כעס','רוגע'],fit:['פחד','בושה','עצב','בדידות','חוסר אונים'],
+  reveal:`הרמזים מתאימים לפחד, לבושה ולתחושה שאין מה לעשות. כשהתמונה מבחוץ כבר כל כך ברורה, זה סימן שמה שקורה בפנים כבד מאוד. אולי כבד מדי בשביל שני ילדים לבד.`,next:'c3_escal'},
+
+ c3_escal:{type:'chat',group:'יעל',av:'yael',sub:'מחוברת',msgs:[
+  ['sys',`יום רביעי, 22:15`],
+  ['yael',`תראה מה הם העלו עכשיו`.replace('תראה','{תראה|תראי}'),{img:`סקר: ״מי בעד שיעל תעבור כיתה?״ 👍 23`,pic:'yael'}],
+  ['yael',`ובהודעה הוא כתב: ״אנחנו יודעים איפה את גרה״`],
+  ['yael',`אני לא באה מחר. ולא מחרתיים`],
+  F=>F.d2==='keep'&&['yael',`{הבטחת|הבטחת}, נכון? אתה לא מספר`.replace('אתה לא מספר','{אתה לא מספר|את לא מספרת}')],
+  F=>F.d2==='suggest'&&['yael',`ולגבי מה שאמרת... אני עדיין לא יכולה. הם ייקחו לי את הטלפון`],
+  F=>F.d2==='hunt'&&['yael',`ואל תעשה שום דבר. בבקשה`.replace('תעשה','{תעשה|תעשי}')],
+  ['t',`״אנחנו יודעים איפה את גרה״. זה כבר לא רק העלבה.`,'o'],
+  ['t',`אבל הבטחתי לה. ואם אספר, אולי היא לא תסמוך עליי יותר אף פעם.`,'w']
+ ],
+ pov:{who:'yael',place:'home',btn:`לעבור לנעליים של יעל: למה היא מבקשת לשמור את הסוד?`,title:`הלילה של יעל`,beats:[
+  ['n',`יום רביעי, 22:30. החדר של יעל. האור כבוי, והמסך דולק.`],
+  ['t',`כשאמא לקחה לי את הטלפון בכיתה ה׳ בגלל ציון, זה היה כמו להיעלם מהעולם. כולם דיברו, ואני לא ידעתי על מה.`,'s'],
+  ['t',`ואם עכשיו היא תיקח אותו, הם ימשיכו לכתוב עליי ואני אפילו לא אראה מה.`,'w'],
+  ['t',`וגם... אני מתביישת. כאילו אם מישהו כותב שכולם שונאים אותי, אולי זה קצת נכון.`,'s'],
+  F=>F.d2==='hunt'&&['t',`ואם {הוא ילך|היא תלך} ״להחזיר״ להם, כולם יידעו שסיפרתי. ואז מה?`,'w'],
+  F=>F.d2==='suggest'&&['t',`{הוא אמר|היא אמרה} ״ביחד״. אולי. אם רק לא הייתי מפחדת כל כך.`,'t'],
+  ['t',`ביקשתי שלא {יספר|תספר}. אבל אולי, בפנים, אני מחכה שמישהו פשוט יעשה משהו. כי אני כבר לא יכולה לבד.`,'s']
+ ]},
+ dec:'כשהסוד נהיה מסוכן',q:`מה {אתה עושה|את עושה}?`,choices:[
+  {t:`לשמור על ההבטחה: ״אני אבוא אלייך מחר אחרי בית הספר. נעבור את זה יחד.״`,set:{d3:'keep'},tr:1,sk:['decide'],
+   cons:`שמרת על ההבטחה ובאת ליעל הביתה, אבל הפגיעה נמשכה.`,
+   fb:{why:`נאמנות. הבטחת, ויעל סומכת עליך.`,gain:`יעל לא מרגישה נבגדת, ויש לה {חבר|חברה} לצידה.`,cost:`עכשיו יש איום, ויעל מפסיקה לבוא לבית הספר. שניכם לבד מול משהו שילדים לא אמורים להתמודד איתו לבד.`,others:`יעל מקבלת חברות, אבל לא הגנה. מי שמפעיל את החשבון ממשיך בלי שום הפרעה.`,alt:`לחזור ליעל: ״אני רוצה לשמור על ההבטחה, אבל זה נהיה מסוכן. בואי נחשוב ביחד למי מספרים.״`},next:'c3_r_keep'},
+  {t:`להגיד ליעל ישר: ״זה כבר מסוכן. אני חייב לספר למבוגר, ואני רוצה שנעשה את זה ביחד.״`.replace('חייב','{חייב|חייבת}'),set:{d3:'tellher'},tr:2,sk:['decide','comm'],
+   cons:`אמרת ליעל בגלוי שאת{ה|ה} חייב{|ת} לספר, והצעת ללכת יחד.`.replace('שאת{ה|ה} חייב{|ת}','{שאתה חייב|שאת חייבת}'),
+   fb:{why:`הבנת שהבטחה שמשאירה מישהו בסכנה היא כבר לא הבטחה שאפשר לקיים. ובחרת לא לעשות את זה מאחורי הגב שלה.`,gain:`יעל מקבלת הגנה, ונשארת חלק מההחלטה.`,cost:`יעל עלולה לכעוס, להרגיש נבגדת ולסרב, לפחות בהתחלה.`,others:`ליעל זה יכול להיות מפחיד ומרגיע בבת אחת: מישהו לוקח את המשקל ממנה.`,alt:`אפשר לתת לה לבחור את המבוגר ואת הדרך, כל עוד מבוגר יודע.`},next:'c3_r_tell'},
+  {t:`לספר למבוגר בלי להגיד ליעל.`,set:{d3:'secret'},tr:0,sk:['decide'],
+   cons:`סיפרת לרינה, היועצת, בלי להגיד ליעל. היא גילתה אחר כך.`,
+   fb:{why:`פחדת שאם תספר{|י} לה, היא תעצור אותך. והבטיחות שלה חשובה יותר.`.replace('תספר{|י}','{תספר|תספרי}'),gain:`מבוגר יודע ויכול לפעול מהר.`,cost:`כשיעל תגלה, היא עלולה להרגיש שהחליטו עליה מאחורי הגב.`,others:`ליעל יש עכשיו הגנה, אבל גם תחושה שהאמון נשבר.`,alt:`אפשר לספר למבוגר, ומיד אחר כך להגיד ליעל ולהסביר למה. לא להשאיר אותה לגלות לבד.`},next:'c3_r_secret'},
+  {t:`לכתוב לחשבון: ״מי שזה לא יהיה, אתה פחדן. תפסיק עכשיו.״`,set:{d3:'war',hurt:1},tr:-1,sk:['decide'],
+   cons:`כתבת לחשבון האנונימי, ומיד הפכת גם {אתה|את} למטרה.`,
+   fb:{why:`כעס, ורצון לעשות משהו עכשיו. משהו שמרגיש חזק.`,gain:`יעל יודעת שמישהו מוכן לעמוד מול זה בשבילה.`,cost:`עימות עם פוגע אנונימי נותן לו בדיוק את מה שהוא רוצה: תגובה. ויעל ביקשה שלא.`,others:`ליעל זה יכול להרגיש כמו עוד דבר שקרה בלי שבחרה בו. ומי שמפעיל את החשבון מקבל במה.`,alt:`לשמור את הכעס לפעולה שעובדת: צילומי מסך ומבוגר.`},next:'c3_r_war'}
+ ]},
+ c3_r_keep:{type:'scene',place:'home',where:`אצל יעל, יום חמישי`,cast:['you','yael'],beats:[
+  ['n',`ביום חמישי יעל לא באה. אחרי בית הספר באת אליה. היא בפיג׳מה, באמצע היום.`],
+  ['yael',`הם העלו עוד אחד. אני לא יכולה לחזור לשם.`,'s'],
+  ['t',`אני כאן. אבל ״כאן״ לא עוצר את זה.`,'w']
+ ],next:'c3_rank'},
+ c3_r_tell:{type:'scene',place:'yard',where:`בטלפון, יום רביעי בלילה`,cast:['you','yael'],beats:[
+  ['yael',`{הבטחת|הבטחת}!`,'a'],
+  ['you',`אני יודע. ואני מצטער. אבל ״אנחנו יודעים איפה את גרה״ זה כבר לא משהו שאני יכול לשמור.`.replace('אני יודע. ואני מצטער. אבל ״אנחנו יודעים איפה את גרה״ זה כבר לא משהו שאני יכול לשמור.','{אני יודע. ואני מצטער|אני יודעת. ואני מצטערת}. אבל ״אנחנו יודעים איפה את גרה״ זה כבר לא משהו {שאני יכול|שאני יכולה} לשמור.'),'s'],
+  ['you',`אני לא הולך בלעדייך. נלך ביחד, מחר, לרינה. את תחליטי מה להגיד.`.replace('הולך','{הולך|הולכת}'),'n'],
+  ['n',`שקט ארוך בטלפון.`],
+  ['yael',`...רק אם {אתה יושב|את יושבת} לידי כל הזמן.`,'w']
+ ],next:'c3_rank'},
+ c3_r_secret:{type:'scene',place:'class',where:`בחדר של רינה, יום חמישי בבוקר`,cast:['you','rina'],beats:[
+  ['n',`בבוקר נכנסת לחדר של רינה, היועצת, והראית לה את צילומי המסך.`],
+  ['rina',`עשית בדיוק את הדבר הנכון. אנחנו נטפל בזה בזהירות.`,'n'],
+  ['you',`היא לא יודעת שאני פה. היא ביקשה שאשמור את זה בסוד.`,'w'],
+  ['rina',`אני מבינה. כדאי שהיא תשמע את זה ממך, ולא תגלה לבד.`,'t'],
+  ['t',`אבל איך אני אגיד לה?`,'w']
+ ],next:'c3_rank'},
+ c3_r_war:{type:'chat',group:'הסודות של ו׳1',sub:'חשבון אנונימי',msgs:[
+  ['you',`מי שזה לא יהיה, {אתה פחדן|אתה פחדן}. תפסיק עכשיו.`.replace('{אתה פחדן|אתה פחדן}','אתה פחדן')],
+  ['anon',`וואו. השומר/ת ראש של יעל 😂`.replace('השומר/ת','{השומר|השומרת}')],
+  ['anon',`אז עכשיו יש לנו גם אותך`],
+  ['sys',`החשבון העלה פוסט חדש: תמונה שלך מהטיול, עם הכיתוב ״הכלב של יעל 🐶״`],
+  ['t',`רציתי לעצור את זה. במקום זה הוספתי עוד דלק.`,'s']
+ ],next:'c3_rank'},
+
+ c3_rank:{type:'rank',title:`מה עושים כשפוגעים ברשת?`,
+  intro:`סדרו את הצעדים לפי הסדר שנראה לכם הכי הגיוני. לחצו עליהם אחד אחרי השני (לחיצה נוספת מבטלת).`,
+  items:[
+   {t:`לא להגיב לפוגע, גם כשמאוד רוצים`,why:`תגובה נותנת לפוגע את מה שהוא מחפש, ולעיתים מחריפה את המצב.`},
+   {t:`לצלם מסך ולשמור את ההודעות`,why:`תיעוד עוזר למבוגרים לפעול, גם אם ההודעות יימחקו.`},
+   {t:`לספר למבוגר שסומכים עליו`,why:`מבוגרים יכולים לעשות דברים שילדים לא יכולים: לפנות לבית הספר, להורים ולרשת עצמה.`},
+   {t:`לחסום ולדווח על החשבון`,why:`חסימה מגינה. כדאי לחסום אחרי שמתעדים, כדי שההוכחות לא ייעלמו.`}
+  ],outro:`אין סדר אחד שמתאים לכל מצב. אבל שני דברים חשובים כמעט תמיד: לשמור הוכחות, ולא להישאר לבד עם זה.`,next:'c3_reveal'},
+
+ c3_reveal:{type:'scene',place:'yard',where:`בחצר, כמה ימים אחר כך`,cast:['you','adi'],beats:[
+  F=>(F.d3==='tellher'||F.d3==='secret')&&['n',`רינה ומנהלת בית הספר בירנו בשקט, והתשובה הגיעה מהר: את החשבון הפעילה עדי.`],
+  F=>(F.d3==='keep'||F.d3==='war')&&['n',`בקבוצת הכיתה עדי כתבה ״חחחחח 💅 תעזבי את הכיתה כבר״ על מישהי אחרת. אותו משפט, אותו אימוג׳י. בדיוק כמו בהודעות ליעל.`],
+  ['t',`עדי? עדי הייתה החברה הכי טובה של יעל בכיתה ד׳.`,'o'],
+  ['n',`עדי עומדת מולך ליד השער. העיניים שלה אדומות.`,null,'adi','s'],
+  ['adi',`אני יודעת שאת{ה|} יודע{|ת}. בבקשה, אל תגיד{|י} לכולם.`.replace('שאת{ה|} יודע{|ת}','{שאתה יודע|שאת יודעת}').replace('תגיד{|י}','{תגיד|תגידי}'),'w']
+ ],dec:'מול עדי',q:`מה {אתה אומר|את אומרת} לעדי?`,choices:[
+  {t:`״פגעת בה מאוד. זה נגמר היום.״`,set:{d4:'firm'},tr:1,sk:['decide'],
+   cons:`אמרת לעדי בבירור שזה נגמר. היא מחקה את החשבון באותו ערב.`,
+   fb:{why:`יעל צריכה שהפגיעה תיפסק, ולא הסברים.`,gain:`גבול ברור, בלי השפלה ובלי נקמה.`,cost:`לא שמעת מה עמד מאחורי זה, וייתכן שזה יחזור בצורה אחרת.`,others:`עדי שומעת שמה שעשתה חמור, אבל לא נזרקה לכל הכיתה.`,alt:`אפשר להציב גבול וגם לשאול שאלה אחת: ״למה?״`},next:'c3_adi_firm'},
+  {t:`״למה? הייתן החברות הכי טובות.״`,set:{d4:'why'},tr:1,sk:['decide','pov'],
+   cons:`שאלת את עדי למה, וגילית שהיא הרגישה זרוקה מאז כיתה ה׳.`,
+   fb:{why:`רצית להבין, לא רק לשפוט.`,gain:`גילית את מה שמתחת להתנהגות.`,cost:`להקשיב לסיפור של מי שפגע יכול להרגיש כמו בגידה ביעל.`,others:`עדי אולי לראשונה אומרת בקול מה כאב לה. זה לא מוחק את מה שעשתה.`,alt:`להקשיב וגם לומר בבירור: ״אני מבין/ה. זה עדיין חייב להיפסק.״`.replace('מבין/ה','{מבין|מבינה}')},next:'c3_adi_why'},
+  {t:`״כולם יידעו מה עשית. אני מפרסם את זה בקבוצת הכיתה.״`.replace('מפרסם','{מפרסם|מפרסמת}'),set:{d4:'expose',hurt:1},tr:-1,sk:['decide'],
+   cons:`איימת לחשוף את עדי מול כל הכיתה, ועדי ברחה בבכי.`,
+   fb:{why:`כעס צודק על מה שעשתה ליעל.`,gain:`עדי מבינה כמה זה חמור.`,cost:`חשיפה מול כולם עושה לעדי בדיוק את מה שהיא עשתה ליעל. וזה לא יעזור ליעל להחלים.`,others:`יעל אולי לא רוצה שכל הכיתה תדבר על זה שוב. גם בזה היא לא בחרה.`,alt:`להשאיר את הטיפול במבוגרים, ולשמור את הכעס לגבול ברור.`},next:'c3_adi_expose'}
+ ]},
+ c3_adi_firm:{type:'scene',place:'yard',where:`ליד השער`,cast:['you','adi'],beats:[
+  ['adi',`...בסדר. אני אמחק את זה.`,'s'],
+  ['n',`באותו ערב החשבון נעלם.`]
+ ],next:'c3_yael'},
+ c3_adi_why:{type:'scene',place:'yard',where:`ליד השער`,cast:['you','adi'],beats:[
+  ['adi',`בכיתה ה׳ היא פשוט הפסיקה לדבר איתי. עברה לחבורה אחרת. כאילו לא הייתי קיימת.`,'s'],
+  ['adi',`כל פעם שראיתי אותה צוחקת, זה שרף. ואז פתחתי את החשבון. בהתחלה רק להוציא עצבים.`,'w'],
+  ['t',`זה מסביר. זה לא מצדיק. ״אנחנו יודעים איפה את גרה״ זה לא ״להוציא עצבים״.`,'t'],
+  ['you',`אני {מבין|מבינה} שכאב לך. זה עדיין חייב להיפסק. היום.`,'n'],
+  ['adi',`אני יודעת.`,'s']
+ ],next:'c3_yael'},
+ c3_adi_expose:{type:'scene',place:'yard',where:`ליד השער`,cast:['you','adi'],beats:[
+  ['adi',`לא! בבקשה!`,'o'],
+  ['n',`עדי ברחה בבכי.`],
+  ['t',`הרגשתי חזק{|ה} לרגע. ואז מוזר. כאילו עשיתי משהו שאני מכיר{|ה}.`.replace('חזק{|ה}','{חזק|חזקה}').replace('מכיר{|ה}','{מכיר|מכירה}'),'w']
+ ],next:'c3_yael'},
+
+ c3_yael:{type:'scene',place:'yard',where:`בדרך הביתה, שבוע אחר כך`,cast:['you','yael'],beats:[
+  ['n',`שבוע אחר כך. יעל ו{אתה|את} שוב הולכים יחד הביתה.`],
+  F=>F.d3==='secret'&&['yael',`רינה סיפרה לי שזה {אתה|את}. {שהלכת|שהלכת} אליה בלי להגיד לי.`,'a'],
+  F=>F.d3==='tellher'&&['yael',`הייתי בטוחה שאני אמות מבושה אצל רינה. ובסוף... זה היה פחות נורא {כשישבת|כשישבת} לידי.`,'f'],
+  F=>F.d3==='keep'&&['yael',`אמא מצאה את הטלפון שלי בשתיים בלילה, עם ההודעות פתוחות. היא כמעט התעלפה.`,'w'],
+  F=>F.d3==='war'&&['yael',`אחרי שכתבת להם, הכול רק החמיר. ההורים שלי גילו כשהתמונה שלך הגיעה גם לקבוצת ההורים.`,'s'],
+  ['yael',`אז... מה עכשיו איתנו?`,'w']
+ ],dec:'אחרי הכול',q:`מה {אתה אומר|את אומרת} ליעל?`,choices:[
+  {t:`להסביר: ״לא הייתי מסוגל לשבת בשקט כשאת בסכנה. וגם אם זה עלה לי באמון שלך, הייתי עושה את זה שוב.״`.replace('מסוגל','{מסוגל|מסוגלת}'),set:{d5:'explain'},tr:1,sk:['decide','comm'],
+   cons:`הסברת ליעל מה הנחה אותך, בלי להתנצל על הדאגה עצמה.`,
+   fb:{why:`רצית שהיא תבין שהמניע היה אכפתיות.`,gain:`כנות מלאה. יעל יודעת בדיוק איפה {אתה עומד|את עומדת}.`,cost:`אם יעל עוד כועסת, הסבר ארוך יכול להישמע כמו ״אני צדק{|ת} ואת לא״.`.replace('צדק{|ת}','{צודק|צודקת}'),others:`ליעל אולי ייקח זמן לראות שזו הייתה אהבה ולא בגידה.`,alt:`לפעמים עדיף קודם לשאול איך היא מרגישה, ורק אחר כך להסביר.`},next:'c3_route'},
+  {t:`לשאול: ״מה את צריכה ממני עכשיו?״`,set:{d5:'ask'},tr:2,sk:['decide','empathy'],ask:1,repair:1,
+   cons:`שאלת את יעל מה היא צריכה עכשיו, והקשבת.`,
+   fb:{why:`אחרי תקופה שבה החליטו עליה, רצית להחזיר לה את השליטה.`,gain:`יעל מרגישה שרואים אותה, ושהקול שלה חשוב.`,cost:`התשובה יכולה להיות קשה לשמוע, למשל ״קצת מרחק״.`,others:`למי שעבר פגיעה, להחזיר תחושת שליטה זה חלק מההחלמה.`,alt:`אפשר לשלב: לשאול, להקשיב, ורק אז להסביר.`},next:'c3_route'},
+  {t:`לתת לה זמן: ״אני כאן כשתרצי.״`,set:{d5:'space'},tr:0,sk:['decide'],
+   cons:`נתת ליעל זמן ומרחב, והשארת דלת פתוחה.`,
+   fb:{why:`כבוד לקצב שלה. לא לדחוף.`,gain:`אין לחץ. יעל יכולה לחזור כשהיא מוכנה.`,cost:`שתיקה ארוכה עלולה להפוך לריחוק שקשה לגשר עליו.`,others:`יעל אולי מעריכה את המרחב, ואולי מחכה שתעשה{|י} את הצעד הראשון.`.replace('שתעשה{|י}','{שתעשה|שתעשי}'),alt:`אפשר לתת מרחב ולשלוח מדי פעם סימן קטן: ״חושב/ת עלייך.״`.replace('חושב/ת','{חושב|חושבת}')},next:'c3_route'}
+ ]},
+ c3_route:{type:'route',to:F=>({keep:'c3_e_heavy',tellher:'c3_e_together',secret:'c3_e_broken',war:'c3_e_war'})[F.d3]},
+
+ c3_e_heavy:{type:'end',end:'heavy',place:'home',where:`אצל יעל, ערב`,cast:['you','yael','mom'],beats:[
+  ['n',`אחרי שאמא של יעל גילתה, הכול קרה מהר: שיחה עם בית הספר, ופנייה לרשת. החשבון נסגר.`],
+  ['yael',`היא לא לקחה לי את הטלפון. ממש לא מה שחשבתי שיקרה.`,'f'],
+  ['t',`כל השבועיים האלה סחבנו את זה לבד. ובסוף, זה היה הצעד שפחדנו ממנו, והוא זה שעזר.`,'t'],
+  F=>ADI3(F),F=>D5_3(F),F=>ENDF3(F)]},
+ c3_e_together:{type:'end',end:'together',place:'class',where:`בבית הספר, שבוע אחר כך`,cast:['you','yael','rina'],beats:[
+  ['n',`רינה דיברה עם יעל, ואחר כך יחד איתה עם ההורים שלה. הטלפון נשאר אצלה.`],
+  ['rina',`יעל, היה לך אומץ גדול. ולך, {שבאת|שבאת} איתה.`,'h'],
+  ['yael',`עדיין מפחיד אותי לפתוח אינסטגרם. אבל כבר לא לבד.`,'f'],
+  F=>ADI3(F),F=>D5_3(F),F=>ENDF3(F)]},
+ c3_e_broken:{type:'end',end:'broken',place:'yard',where:`בחצר, שבוע אחר כך`,cast:['you','yael'],beats:[
+  ['n',`החשבון נסגר. יעל חזרה לבוא כל יום. אבל משהו בינכם עוד סדוק.`],
+  ['yael',`אני יודעת שעשית את זה בשבילי. רק הלוואי שהייתי שומעת את זה ממך קודם.`,'w'],
+  ['t',`היא בטוחה עכשיו. וזה היה שווה את זה. וגם, היא צודקת.`,'t'],
+  F=>ADI3(F),F=>D5_3(F),F=>ENDF3(F)]},
+ c3_e_war:{type:'end',end:'war',place:'class',where:`בכיתה, שבועיים אחר כך`,cast:['you','yael'],beats:[
+  ['n',`בסוף ההורים פנו לבית הספר, והחשבון נסגר. אבל במשך שבוע שלם היו שתי מטרות במקום אחת.`],
+  ['yael',`אני יודעת שרצית להגן עליי. אבל כשכתבת להם, פחדתי עוד יותר.`,'s'],
+  ['t',`הכעס שלי היה אמיתי ומוצדק. הדרך שבה הוצאתי אותו, פחות.`,'t'],
+  F=>ADI3(F),F=>D5_3(F),F=>ENDF3(F)]}
+ }
+};
+function ADI3(F){return ({firm:['n',`עדי לא דיברה עם אף אחד כמה ימים. החשבון לא חזר.`],why:['n',`עדי ביקשה מרינה לדבר עם יעל, ושתיהן ישבו שעה בחדר שלה. הן לא חזרו להיות חברות, אבל עדי התנצלה באמת.`],expose:['n',`עדי לא הגיעה לבית הספר שלושה ימים. מישהו צילם אותה בוכה. גם זה התחיל להסתובב.`]})[F.d4]||null}
+function D5_3(F){return ({explain:['you',`הייתי עושה את זה שוב. כי אכפת לי ממך.`,'n'],ask:['yael',`מה אני צריכה? שתמשיך ללכת איתי הביתה. כמו תמיד.`.replace('שתמשיך','{שתמשיך|שתמשיכי}'),'h'],space:['n',`כמה ימים אחר כך, יעל חיכתה לך ליד השער. בלי להגיד כלום, פשוט התחלתם ללכת.`]})[F.d5]||null}
+function ENDF3(F){const t=F.trust;
+ if(t>=5)return['yael',`פעם חשבתי שחבר טוב זה מי ששומר סודות. היום אני חושבת שזה מי ששומר עליי.`,'h'];
+ if(t>=2)return['yael',`זה ייקח לי זמן לגמרי לסמוך. אבל אני כאן, ו{אתה|את} כאן.`,'f'];
+ return['yael',`אני עוד צריכה להבין מה אני מרגישה לגבי כל זה.`,'s'];}
+const TAKE3={
+ heavy:{insight:`נאמנות היא דבר יפה, אבל יש סודות כבדים מדי לשני ילדים. לפעמים הדבר הכי נאמן הוא לא לשמור, אלא לדאוג שמישהו חזק יותר יעזור.`,lesson:`כשסוד של חבר או חברה משאיר אותם בסכנה או לבד מול פגיעה, זה הזמן לערב מבוגר, גם אם הבטחתם.`,say:`אני לא יכול/ה לשמור על זה לבד. אני מבטיח/ה שלא אעשה שום דבר בלי שתדעי.`.replace('יכול/ה','{יכול|יכולה}').replace('מבטיח/ה','{מבטיח|מבטיחה}'),q:`האם קרה לך פעם ששמרת סוד שהיה כבד מדי? מה היה עוזר לך אז?`},
+ together:{insight:`אפשר לשבור הבטחה בלי לבגוד באדם. כשעושים את זה בגלוי, ונשארים לצידו, האמון יכול אפילו להתחזק.`,lesson:`כשצריך לספר למבוגר, אומרים קודם לחבר: מה עומדים לעשות, למה, ושלא ישאר לבד בזה.`,say:`אני לא הולך/ת מאחורי הגב שלך. אני הולך/ת איתך.`.replace('הולך/ת','{הולך|הולכת}').replace('הולך/ת','{הולך|הולכת}'),q:`מי המבוגר שהיית {הולך|הולכת} אליו עם משהו כזה? מה היה עוזר לך ללכת?`},
+ broken:{insight:`אפשר לעשות את הדבר הנכון ועדיין לפגוע במישהו בדרך. שני הדברים יכולים להיות נכונים יחד, וגם שניהם ראויים להתייחסות.`,lesson:`אם סיפרתם למבוגר בלי לומר לחבר, ספרו לו בעצמכם בהקדם. עדיף שישמע מכם מאשר יגלה.`,say:`סיפרתי לרינה כי פחדתי לך. הייתי צריך/ה להגיד לך קודם.`.replace('צריך/ה','{צריך|צריכה}'),q:`מה עוזר לבנות מחדש אמון אחרי שהוא נסדק?`},
+ war:{insight:`כעס הוא רגש בריא כשפוגעים במישהו שאוהבים. אבל להחזיר לפוגע באותו מטבע הופך את המצב לסבוך יותר, לא לבטוח יותר.`,lesson:`ברשת, תגובה לפוגע אנונימי כמעט תמיד מוסיפה דלק. מה שעובד: תיעוד, חסימה ומבוגר.`,say:`אני כל כך כועס/ת בשבילך. בואי נשתמש בכעס הזה כדי למצוא עזרה, לא כדי לריב.`.replace('כועס/ת','{כועס|כועסת}'),q:`מה את{ה|} עושה עם כעס גדול? מה עוזר לך להחליט מה לעשות איתו?`.replace('את{ה|} עושה','{אתה עושה|את עושה}')}
+};
+const EXTRA3=F=>F.d4==='why'?`אפשר להבין למה אדם התנהג בצורה מסוימת בלי להצדיק את ההתנהגות שלו. עדי נפגעה, וזה אמיתי. ומה שהיא עשתה ליעל עדיין היה פגיעה.`:F.d4==='expose'?`כשמחזירים למי שפגע את אותה פגיעה בדיוק, קשה לזהות בסוף מי הפוגע ומי הנפגע.`:F.d1==='cond'?`הבטחה עם תנאי (״אלא אם זה מסוכן״) היא לא חוסר נאמנות. היא כנות לגבי מה שאפשר להבטיח.`:`״אל תספר לאף אחד״ הוא לפעמים בקשה לפרטיות, ולפעמים בקשה לעזרה שעוד לא אפשר לבקש בקול.`;
+const HELP3=`אם משהו כזה קורה לך או למישהו שאת{ה|} {מכיר|מכירה}: מספרים למבוגר שסומכים עליו, הורה, מורה או יועצת. בכל שעה אפשר גם לחייג 105, המוקד הלאומי להגנה על ילדים ברשת.`.replace('שאת{ה|} {מכיר|מכירה}','{שאתה מכיר|שאת מכירה}');
+
 const CHAPTERS=[
  {id:1,title:'הקבוצה הסודית',topics:'לחץ חברתי · שייכות · אומץ · חרם',c:'#ff6b4a',ic:'chat',data:CH1,take:TAKE1,extra:EXTRA1},
  {id:2,title:'החבר שהשתנה',topics:'קנאה · חברות · פרשנות · תקשורת',c:'#3fb8c9',ic:'two',data:CH2,take:TAKE2,extra:EXTRA2},
- {id:3,title:'הסוד שלא הייתי אמור לדעת',topics:'אמון · אחריות · פרטיות · בקשת עזרה',c:'#a98bd6',ic:'key'},
+ {id:3,title:'הסוד שלא הייתי אמור לדעת',topics:'אמון · אחריות · פרטיות · בקשת עזרה',c:'#a98bd6',ic:'key',data:CH3,take:TAKE3,extra:EXTRA3,help:HELP3},
  {id:4,title:'השמועה שהתפשטה',topics:'שמועות · לקיחת אחריות · תיקון טעויות',c:'#ffb347',ic:'wave'},
  {id:5,title:'המקום הראשון',topics:'קנאה · תחרות · אכזבה · רגשות מנוגדים',c:'#ffd166',ic:'star'},
  {id:6,title:'רק בצחוק',topics:'הומור מול פגיעה · כוונה מול השפעה',c:'#ff8fb1',ic:'mask'},
@@ -901,6 +1161,7 @@ const BADGES=[
  {id:'detect',t:'{בלש|בלשית} רגשות',d:'חיפשת רמזים לרגשות של מישהו אחר',c:'#3fb8c9',g:'lens'},
  {id:'facts',t:'עובדה או פרשנות?',d:'הפרדת בין עובדות, פרשנויות והשערות',c:'#ffd166',g:'scale'},
  {id:'imsg',t:'שפת ״אני״',d:'בנית משפט שמתאר רגש בלי להאשים',c:'#4cc9f0',g:'chat'},
+ {id:'rank',t:'סדר בבלגן',d:'סידרת צעדים להתמודדות לפי סדר',c:'#ffb347',g:'scale'},
  {id:'match',t:'מאחורי הקלעים',d:'חיברת בין מחשבות, רגשות ומעשים',c:'#ff8fb1',g:'link'},
  {id:'time',t:'{נוסע|נוסעת} בזמן',d:'חזרת לנקודת החלטה ובחרת אחרת',c:'#8ecdf5',g:'clock'},
  {id:'ask',t:'קודם שואלים',d:'שאלת לפני שהסקת מסקנה',c:'#4cc29a',g:'q'},
@@ -1055,7 +1316,7 @@ function go(id,resumed){RUN++;const n=N(id);if(!n){openMap();return}
  const st=$('#stage');
  if(n.type==='chat'&&n.cont&&PHONE&&PHONE.group===n.group&&!resumed){st.querySelector('.ctl')&&st.querySelector('.ctl').remove();return chat(n,true)}
  st.innerHTML='';PHONE=null;window.scrollTo({top:0,behavior:'smooth'});
- ({scene:scene,end:scene,chat:chat,sort:sortN,detect:detect,match:match,build:build})[n.type](n)}
+ ({scene:scene,end:scene,chat:chat,sort:sortN,detect:detect,match:match,build:build,rank:rank})[n.type](n)}
 
 /* scene */
 function castHTML(cast){return `<div class="cast">${cast.map(w=>`<div class="c" data-w="${w}"><span>${TX(NAMES[w])}</span>${av(w,'n')}</div>`).join('')}</div>`}
@@ -1078,7 +1339,7 @@ function scene(n,pov){const st=$('#stage'),r=RUN;
    const last=$('#beats').lastElementChild;last.scrollIntoView({block:'nearest',behavior:'smooth'})}
   if(i<list.length){$('#ctl').innerHTML=`<button class="btn tapnext" id="nx">המשך</button>`;$('#nx').onclick=()=>{snd('click');step()};$('#nx').focus({preventScroll:true})}
   else after()};
- const after=()=>{if(pov){$('#ctl').innerHTML=`<button class="btn sun tapnext" id="bk">לחזור לנעליים שלי</button>`;$('#bk').onclick=()=>{snd('click');RUN++;scene(n)};return}
+ const after=()=>{if(pov){$('#ctl').innerHTML=`<button class="btn sun tapnext" id="bk">לחזור לנעליים שלי</button>`;$('#bk').onclick=()=>{snd('click');RUN++;n.type==='chat'?chat(n,false,true):scene(n)};return}
   if(n.type==='end')return endDone(n);
   if(n.choices)return choices(n,$('#ctl'));
   $('#ctl').innerHTML=`<button class="btn tapnext" id="nx">המשך</button>`;$('#nx').onclick=()=>{snd('click');go(n.next)}};
@@ -1113,31 +1374,32 @@ function msgHTML(m){const[w,t,o]=m;
  if(w==='t')return `<div class="msg th"><small>המחשבות שלך</small>${TX(t)}</div>`;
  const img=o&&o.img?`<div class="img">${photo(o.pic)}<em>${TX(o.img)}</em></div>`:'';
  return `<div class="msg ${w==='you'?'me':''}">${w==='you'?'':`<small style="color:${look(w).shirt==='#ffd166'?'#b07d00':look(w).shirt}">${TX(NAMES[w])}</small>`}${TX(t)}${img}</div>`}
-function photo(k){if(k==='court')return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#f4a45f"/><rect y="78" width="160" height="42" fill="#d9773a"/><path d="M0 92h160" stroke="#fff" stroke-width="2"/><rect x="128" y="10" width="4" height="70" fill="#555"/><rect x="112" y="14" width="26" height="18" fill="#fff" stroke="#555"/><circle cx="122" cy="36" r="6" fill="none" stroke="#e4572e" stroke-width="2"/><g transform="translate(8 40) scale(.55)">${av('bff','l').replace('<svg ','<svg width="100" height="100" ')}</g><g transform="translate(58 42) scale(.55)">${av('ron','h').replace('<svg ','<svg width="100" height="100" ')}</g><circle cx="104" cy="62" r="8" fill="#e4572e"/><path d="M96 62h16M104 54v16" stroke="#7a2e14" stroke-width="1.2"/></svg>`;return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#b8d8a8"/><rect y="80" width="160" height="40" fill="#c99a6b"/><g transform="translate(52 30) rotate(-28 30 40) scale(.6)">${av('friend','o').replace('<svg ','<svg width="100" height="100" ')}</g><path d="M20 30l8 6M130 26l-8 8" stroke="#fff" stroke-width="3"/></svg>`}
+function photo(k){if(k&&k!=='court'&&LOOKS[k])return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#cfe3ef"/><rect y="86" width="160" height="34" fill="#9cc3a1"/><g transform="translate(40 18) scale(.85)">${av(k,'n').replace('<svg ','<svg width="100" height="100" ')}</g><text x="22" y="34" font-size="22">🤡</text><text x="118" y="40" font-size="20">😂</text></svg>`;if(k==='court')return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#f4a45f"/><rect y="78" width="160" height="42" fill="#d9773a"/><path d="M0 92h160" stroke="#fff" stroke-width="2"/><rect x="128" y="10" width="4" height="70" fill="#555"/><rect x="112" y="14" width="26" height="18" fill="#fff" stroke="#555"/><circle cx="122" cy="36" r="6" fill="none" stroke="#e4572e" stroke-width="2"/><g transform="translate(8 40) scale(.55)">${av('bff','l').replace('<svg ','<svg width="100" height="100" ')}</g><g transform="translate(58 42) scale(.55)">${av('ron','h').replace('<svg ','<svg width="100" height="100" ')}</g><circle cx="104" cy="62" r="8" fill="#e4572e"/><path d="M96 62h16M104 54v16" stroke="#7a2e14" stroke-width="1.2"/></svg>`;return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#b8d8a8"/><rect y="80" width="160" height="40" fill="#c99a6b"/><g transform="translate(52 30) rotate(-28 30 40) scale(.6)">${av('friend','o').replace('<svg ','<svg width="100" height="100" ')}</g><path d="M20 30l8 6M130 26l-8 8" stroke="#fff" stroke-width="3"/></svg>`}
 let skipAll=false;
 async function addMsg(m,instant){const b=$('#phb');if(!b)return;
  if(!instant&&!skipAll&&m[0]!=='you'&&m[0]!=='sys'&&m[0]!=='t'){b.insertAdjacentHTML('beforeend','<div class="typing"><i></i><i></i><i></i></div>');b.scrollTop=b.scrollHeight;const r=RUN;await wait(650+Math.min(900,(m[1]||'').length*14));if(r!==RUN)return;b.querySelector('.typing')&&b.querySelector('.typing').remove()}
  else if(!instant&&!skipAll){const r=RUN;await wait(m[0]==='t'?700:350);if(r!==RUN)return}
  b.insertAdjacentHTML('beforeend',msgHTML(m));if(!instant)snd('msg');b.scrollTop=b.scrollHeight}
-async function chat(n,cont){const st=$('#stage'),r=RUN;skipAll=false;
+async function chat(n,cont,instant){const st=$('#stage'),r=RUN;skipAll=!!instant;
  if(!cont){st.innerHTML=phoneHTML(n);PHONE={group:n.group};
   if(n.prev){for(const m of N(n.prev).msgs.map(beat).filter(Boolean))await addMsg(m,true)}}
  else st.insertAdjacentHTML('beforeend','<div class="ctl"><button class="skip" id="skip">להציג את כל ההודעות</button></div>');
  const sk=$('#skip');if(sk)sk.onclick=()=>{skipAll=true};
  st.querySelector('.phone').scrollIntoView({block:'start',behavior:'smooth'});
- for(const m of n.msgs.map(beat).filter(Boolean)){await addMsg(m);if(r!==RUN)return}
+ for(const m of n.msgs.map(beat).filter(Boolean)){await addMsg(m,instant);if(r!==RUN)return}
  if(r!==RUN)return;const ctl=st.querySelector('.ctl');
  if(n.choices)return choices(n,ctl);
  ctl.innerHTML=`<button class="btn tapnext" id="nx">המשך</button>`;$('#nx').onclick=()=>{snd('click');go(n.next)};$('#nx').scrollIntoView({block:'nearest',behavior:'smooth'})}
 
 /* sort */
 const SORTL={fact:'עובדה',interp:'פרשנות',guess:'השערה'};
-function sortN(n){const st=$('#stage');let done=0,right=0;
- st.innerHTML=`<div class="panel"><h3>${TX(n.title)}</h3><p>${TX(n.intro)}</p><div class="legend"><div><b>עובדה</b>משהו שקרה ואפשר לראות או להוכיח.</div><div><b>פרשנות</b>ההסבר שאני נותן/ת למה שקרה.</div><div><b>השערה</b>ניחוש על מה שעוד יקרה.</div></div>${n.items.map((it,i)=>`<div class="sortItem" data-i="${i}"><div>״${TX(it.t)}״</div><div class="opts">${Object.keys(SORTL).map(k=>`<button class="opt" data-k="${k}">${SORTL[k]}</button>`).join('')}</div></div>`).join('')}<div id="sOut"></div></div>`;
+function sortN(n){const st=$('#stage');let done=0,right=0;const L=n.cats||SORTL;
+ const leg=n.legend||[['עובדה','משהו שקרה ואפשר לראות או להוכיח.'],['פרשנות','ההסבר שאני נותן/ת למה שקרה.'],['השערה','ניחוש על מה שעוד יקרה.']];
+ st.innerHTML=`<div class="panel"><h3>${TX(n.title)}</h3><p>${TX(n.intro)}</p><div class="legend">${leg.map(([a,b])=>`<div><b>${TX(a)}</b>${TX(b)}</div>`).join('')}</div>${n.items.map((it,i)=>`<div class="sortItem" data-i="${i}"><div>״${TX(it.t)}״</div><div class="opts">${Object.keys(L).map(k=>`<button class="opt" data-k="${k}">${L[k]}</button>`).join('')}</div></div>`).join('')}<div id="sOut"></div></div>`;
  st.querySelectorAll('.sortItem').forEach(el=>{const it=n.items[+el.dataset.i];el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;snd('pick');done++;
   const ok=b.dataset.k===it.a;if(ok)right++;b.classList.add('sel');el.querySelector(`[data-k="${it.a}"]`).classList.add('good');
-  el.insertAdjacentHTML('beforeend',`<div class="res"><b>${ok?'בדיוק.':`זו בעיקר ${SORTL[it.a]}.`}</b> ${TX(it.why)}</div>`);
-  if(done===n.items.length){badge('facts');skill('facts');$('#sOut').innerHTML=`<div class="res" style="background:#0c3640;color:#fff;margin-top:14px"><b style="color:var(--sun)">מה גילינו?</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">חזרה לסיפור</button></p>`;$('#nx').onclick=()=>{snd('click');go(n.next)};$('#sOut').scrollIntoView({block:'nearest',behavior:'smooth'})}})})}
+  el.insertAdjacentHTML('beforeend',`<div class="res"><b>${ok?'בדיוק.':`נראה יותר כמו: ${L[it.a]}.`}</b> ${TX(it.why)}</div>`);
+  if(done===n.items.length){badge(n.cats?'facts':'facts');skill(n.cats?'decide':'facts');$('#sOut').innerHTML=`<div class="res" style="background:#0c3640;color:#fff;margin-top:14px"><b style="color:var(--sun)">מה גילינו?</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">חזרה לסיפור</button></p>`;$('#nx').onclick=()=>{snd('click');go(n.next)};$('#sOut').scrollIntoView({block:'nearest',behavior:'smooth'})}})})}
 
 /* detective */
 function detect(n){const st=$('#stage'),sel=new Set();
@@ -1172,6 +1434,18 @@ function build(n){const st=$('#stage'),picks=[];
    $('#bOut').innerHTML=`<div class="res" style="margin-top:14px"><b>המשפט שבנית:</b><div class="sayline" style="background:#0c3640;color:#fff;margin-top:6px">״${esc(mine)}״</div>${allOk?'':`<b style="display:block;margin-top:10px">גרסה שמתארת בלי להאשים:</b><div class="sayline" style="background:#bdeedd;margin-top:6px">״${esc(best)}״</div>`}</div><div class="res" style="background:#0c3640;color:#fff;margin-top:10px"><b style="color:var(--sun)">שווה לזכור:</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">לשיחה</button></p>`;
    $('#nx').onclick=()=>{snd('click');go(n.next)};$('#bOut').scrollIntoView({block:'nearest',behavior:'smooth'})}})})}
 
+/* rank */
+function rank(n){const st=$('#stage');let ord=[];
+ st.innerHTML=`<div class="panel"><h3>${TX(n.title)}</h3><p>${TX(n.intro)}</p><div id="rk">${n.items.map((it,i)=>`<button class="choice rk" data-i="${i}" style="display:flex;gap:12px;align-items:center;margin:10px 0"><span class="num" style="flex:none;width:34px;height:34px;border-radius:50%;background:#eef3f4;display:grid;place-items:center;font-weight:800"></span><span>${TX(it.t)}</span></button>`).join('')}</div><div id="rOut"></div></div>`;
+ const paint=()=>{st.querySelectorAll('.rk').forEach(b=>{const p=ord.indexOf(+b.dataset.i);const nm=b.querySelector('.num');nm.textContent=p<0?'':p+1;nm.style.background=p<0?'#eef3f4':'#0c3640';nm.style.color=p<0?'':'#fff'});
+  $('#rOut').innerHTML=ord.length===n.items.length?`<p style="text-align:center"><button class="btn" id="rchk">זה הסדר שלי</button></p>`:'';
+  if($('#rchk'))$('#rchk').onclick=done};
+ st.querySelectorAll('.rk').forEach(b=>b.onclick=()=>{if(st.dataset.lock)return;snd('click');const i=+b.dataset.i,p=ord.indexOf(i);p<0?ord.push(i):ord.splice(p,1);paint()});
+ const done=()=>{st.dataset.lock=1;snd('pick');badge('rank');skill('decide');
+  $('#rOut').innerHTML=`<div class="res" style="margin-top:12px"><b>סדר מוצע, ולמה:</b><ol style="margin:6px 0 0;padding-inline-start:22px">${n.items.map(it=>`<li style="margin:6px 0"><b>${TX(it.t)}.</b> ${TX(it.why)}</li>`).join('')}</ol></div><div class="res" style="background:#0c3640;color:#fff;margin-top:10px"><b style="color:var(--sun)">שווה לזכור:</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">להמשיך בסיפור</button></p>`;
+  $('#nx').onclick=()=>{snd('click');delete st.dataset.lock;go(n.next)};$('#rOut').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ paint()}
+
 /* ending */
 function endDone(n){snd('end');const c=CHD(),st=chState(c.id);
  if(!st.ends.includes(n.end))st.ends.push(n.end);
@@ -1188,6 +1462,7 @@ function takeaway(){const c=CHD(),tk=c.take[P.end],st=chState(c.id),ex=c.extra?c
   <div class="box big"><h3>התובנה</h3><p>${TX(tk.insight)}</p></div>
   ${ex?`<div class="box"><h3>ועוד משהו מהדרך שלך</h3><p style="margin:0">${TX(ex)}</p></div>`:''}
   <div class="box"><h3>לקח לחיים</h3><p style="margin:0">${TX(tk.lesson)}</p></div>
+  ${c.help?`<div class="box" style="border-color:var(--sky)"><h3>אם זה קורה באמת</h3><p style="margin:0">${TX(c.help)}</p></div>`:''}
   <div class="box"><h3>משפט שאפשר להשתמש בו</h3><div class="sayline">״${TX(tk.say)}״</div></div>
   <div class="box"><h3>שאלה בשבילך</h3><p style="margin:0">${TX(tk.q)}</p><textarea aria-label="מקום לחשוב בכתב" placeholder="אפשר לכתוב כאן. מה שתכתבו לא נשמר ולא נשלח לשום מקום."></textarea></div>
   <div class="box"><h3>מכונת הזמן</h3><p style="margin:0 0 10px;color:var(--soft)">חזרו לנקודת החלטה, בחרו אחרת וגלו לאן הסיפור הולך.</p><div class="tm">${P.dec.map((d,i)=>`<button data-i="${i}">${gl('clock','currentColor')}<span><b>${esc(d.title)}</b><small>בחרת: ${TX(d.choice)}</small></span></button>`).join('')}</div></div>
