@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בנעליים של אחרים</title>
+<meta name="claude:search" content="משחק עלילתי אינטראקטיבי בעברית ללמידה רגשית־חברתית לכיתה ו׳. השחקן נכנס לנעליים של דמות, קורא הודעות בצ׳אט מדומה, בוחר תגובות ורואה איך העלילה משתנה. כולל מפת הרפתקאות, תגי מיומנויות, בלש רגשות, מיון עובדות ופרשנויות ומכונת זמן. נראה כמו משחק דיגיטלי צבעוני עם דמויות מאוירות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c3640;--bg2:#08262e;--ink:#fdf6ec;--soft:#b9d3d6;--coral:#ff6b4a;--sun:#ffd166;--sky:#8ecdf5;--card:#fff8ef;--cink:#1d2a30;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:17px;box-shadow:0 4px 0 #c2412a;transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c2412a}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #c99a2a}
+.screen{display:none;min-height:100dvh}
+.screen.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.92) translateY(8px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{background:radial-gradient(120% 80% at 50% 0%,#145566 0%,var(--bg) 55%,var(--bg2) 100%);text-align:center;padding:28px 16px 40px;display:none}
+#intro.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero{position:relative;width:min(560px,100%);aspect-ratio:16/10;margin:6px auto 18px}
+.hero svg{width:100%;height:100%}
+#intro h1{font-size:clamp(40px,9vw,68px);color:var(--sun);text-shadow:0 4px 0 #0005}
+#intro .tag{font-size:clamp(18px,4vw,24px);color:var(--ink);margin:8px 0 22px;font-weight:500}
+#intro p.lead{max-width:520px;margin:0 auto 26px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+</style>
+<section id="intro" class="screen">
+  <div class="hero" id="heroArt"></div>
+  <h1>בנעליים של אחרים</h1>
+  <div class="tag">לכל בחירה יש השפעה</div>
+  <p class="lead">עשרה סיפורים. בכל אחד מהם אתם בפנים: קוראים את ההודעות, שומעים את המחשבות ומחליטים. אין כאן תשובות ״נכונות״ – יש בחירות, ויש מה שקורה בעקבותיהן.</p>
+  <button class="btn" id="startBtn">יוצאים לדרך</button>
+  <div class="note">בלי הרשמה ובלי שום מידע אישי. ההתקדמות נשמרת רק במכשיר הזה.</div>
+</section>
+
+<style>
+#setup{padding:32px 16px;text-align:center}
+#setup h2{font-size:clamp(28px,6vw,40px);margin-bottom:8px}
+#setup p{color:var(--soft);margin:0 0 24px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:18px;justify-content:center}
+.pick button{background:var(--card);color:var(--cink);border-radius:24px;padding:18px 12px 20px;box-shadow:0 6px 0 #0004;transition:transform .15s}
+.pick button:hover{transform:translateY(-4px)}
+.pick button svg{width:140px;height:140px}
+.pick b{display:block;font-size:20px;margin-top:6px}
+</style>
+<section id="setup" class="screen">
+  <h2>מי נכנס/ת לסיפור?</h2>
+  <p>הבחירה קובעת איך המשחק פונה אליך ואיך תיראה הדמות שלך. אפשר לשנות אחר כך.</p>
+  <div class="pick">
+    <button data-g="m"><span class="pa"></span><b>אני משחק</b></button>
+    <button data-g="f"><span class="pa"></span><b>אני משחקת</b></button>
+  </div>
+</section>
+
+<style>
+#map{background:linear-gradient(180deg,var(--bg) 0%,#0e4350 50%,var(--bg2) 100%)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(8,38,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top h3{font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;flex:none}
+.ico svg{width:22px;height:22px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+.prog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#ffffff0d;border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:22px}
+.prog .me svg{width:64px;height:64px}
+.bar{height:14px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));border-radius:99px;transition:width .6s}
+.prog small{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{font-size:14px;padding:6px 14px;border-radius:99px;background:#ffffff14;min-height:36px}
+.trail{position:relative;padding:10px 0}
+.trail::before{content:"";position:absolute;top:0;bottom:0;right:50%;border-right:4px dashed #ffffff30}
+.st{position:relative;display:flex;align-items:center;gap:14px;width:50%;padding:12px 0;animation:pop .5s both}
+.st:nth-child(odd){margin-left:auto;flex-direction:row-reverse;padding-left:28px;text-align:left}
+.st:nth-child(even){margin-right:auto;padding-right:28px}
+.st:nth-child(odd){margin-right:0;margin-left:auto}
+.st .pin{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--c,#2a6d7a);box-shadow:0 6px 0 #0005,inset 0 -6px 0 #0002;border:4px solid #fff3;transition:transform .2s}
+.st .pin svg{width:36px;height:36px}
+.st button.card{flex:1;text-align:inherit;background:#ffffff10;border:1px solid var(--line);border-radius:18px;padding:12px 14px;transition:background .2s}
+.st button.card:hover{background:#ffffff1c}
+.st h4{margin:0;font:700 17px/1.25 Rubik}
+.st .s{font-size:13px;color:var(--soft)}
+.st.lock .pin{background:#3a5157;filter:grayscale(.6)}
+.st.lock button.card{opacity:.62}
+.st.next .pin{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 0 #0005,0 0 0 0 #ffd16699}50%{box-shadow:0 6px 0 #0005,0 0 0 14px #ffd16600}}
+.done-tag{display:inline-block;font-size:12px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:99px;padding:1px 10px;margin-top:4px}
+.mapfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.mapfoot button{font-size:14px;color:var(--soft);padding:8px 14px;border-radius:99px;min-height:44px}
+.mapfoot button:hover{color:var(--ink);background:#ffffff10}
+@media(max-width:640px){
+ .trail::before{right:36px}
+ .st,.st:nth-child(odd),.st:nth-child(even){width:100%;margin:0;flex-direction:row;text-align:right;padding:10px 0}
+}
+</style>
+<section id="map" class="screen">
+  <div class="top">
+    <h3>מפת המסע</h3>
+    <button class="ico" id="journeyBtn" aria-label="המסע שלי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button>
+    <button class="ico muteBtn" aria-label="השתקת צלילים"></button>
+  </div>
+  <div class="wrap">
+    <div class="prog">
+      <div class="me" id="meAv"></div>
+      <div>
+        <b id="progTxt"></b>
+        <div class="bar"><i id="progBar"></i></div>
+        <small id="progSub"></small>
+      </div>
+    </div>
+    <div id="resume"></div>
+    <div class="trail" id="trail"></div>
+    <div class="mapfoot">
+      <button id="swapG">החלפת דמות (בן/בת)</button>
+      <button id="teachBtn">כניסת מורה</button>
+      <button id="resetBtn">להתחיל הכול מחדש</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#play{background:var(--bg2)}
+#stage{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.scn{position:relative;height:clamp(170px,32vh,260px);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #0006}
+.scn .bgart{position:absolute;inset:0}
+.scn .bgart svg{width:100%;height:100%;display:block}
+.place{position:absolute;top:12px;right:12px;background:#0009;color:#fff;font-size:13px;font-weight:500;padding:4px 12px;border-radius:99px;z-index:3}
+.cast{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,3vw,26px);z-index:2}
+.cast .c{width:clamp(78px,20vw,124px);transition:transform .3s,filter .3s;filter:brightness(.72) saturate(.8);transform:translateY(8px)}
+.cast .c.on{filter:none;transform:translateY(0) scale(1.06)}
+.cast .c svg{width:100%;height:auto;display:block}
+.cast .c span{display:block;text-align:center;font-size:12px;font-weight:700;color:#fff;background:#0008;border-radius:99px;margin:0 auto 4px;width:max-content;padding:0 8px}
+.beats{display:flex;flex-direction:column;gap:10px;margin:16px 0 10px}
+.b{animation:pop .35s both;max-width:92%}
+.b.n{align-self:center;max-width:100%;text-align:center;color:var(--soft);font-size:16px;padding:2px 8px}
+.b.ev{align-self:stretch;max-width:100%;background:var(--sun);color:#3a2a00;border-radius:16px;padding:10px 16px;font-weight:500;text-align:center}
+.b.say{display:flex;gap:10px;align-items:flex-end}
+.b.say .m{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#ffffff22}
+.b.say .m svg{width:100%;height:100%}
+.b.say .tx{background:var(--card);color:var(--cink);border-radius:20px 20px 20px 6px;padding:10px 16px;position:relative}
+.b.say .tx small{display:block;font-weight:700;font-size:13px;color:#a2401f}
+.b.say.me{align-self:flex-start;flex-direction:row}
+.b.say.me .tx{background:var(--sky);border-radius:20px 20px 6px 20px}
+.b.say.other{align-self:flex-end;flex-direction:row-reverse}
+.b.th{align-self:flex-start;position:relative;background:#ffffff14;border:2px dashed #ffffff40;border-radius:26px;padding:10px 18px 10px 18px;font-style:italic;color:#e7f2f3;margin-right:18px}
+.b.th::before{content:"";position:absolute;right:-16px;bottom:-4px;width:12px;height:12px;border-radius:50%;border:2px dashed #ffffff40}
+.b.th small{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--sun)}
+.ctl{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ctl .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.q{font:400 22px/1.2 "Secular One",Rubik;color:var(--sun);text-align:center;margin:8px 0 2px}
+.choice{display:block;width:100%;text-align:right;background:var(--card);color:var(--cink);border-radius:18px;padding:14px 18px;font-weight:500;box-shadow:0 5px 0 #0005;border-right:8px solid var(--coral);transition:transform .15s,box-shadow .15s;animation:pop .4s both}
+.choice:hover{transform:translateY(-3px);box-shadow:0 8px 0 #0005}
+.choice:nth-child(3){border-right-color:var(--sun)}.choice:nth-child(4){border-right-color:var(--sky)}.choice:nth-child(5){border-right-color:#c7a6ff}
+.povbtn{background:linear-gradient(90deg,#7b5cff,#5aa7ff);color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center;box-shadow:0 5px 0 #0005;min-height:56px}
+.povbtn svg{width:30px;height:30px}
+.tapnext{align-self:center}
+</style>
+
+<style>
+.phone{background:#0b141a;border-radius:28px;padding:8px;box-shadow:0 14px 40px #0008;max-width:460px;margin:0 auto;border:2px solid #2a3940}
+.ph-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1f2c33;border-radius:20px 20px 0 0;color:#e9edef}
+.ph-h .gav{width:40px;height:40px;border-radius:50%;background:#2f6d5a;display:grid;place-items:center;font-weight:800;flex:none}
+.ph-h b{display:block;font-size:16px;line-height:1.2}
+.ph-h small{color:#8696a0;font-size:12px}
+.ph-b{background:#e9e2d8;background-image:radial-gradient(#d9d0c3 1px,transparent 1px);background-size:14px 14px;min-height:260px;max-height:58vh;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.ph-f{background:#f0f2f5;border-radius:0 0 20px 20px;padding:8px 12px;color:#8696a0;font-size:14px}
+.msg{max-width:82%;padding:6px 10px 6px;border-radius:12px;font-size:15.5px;line-height:1.45;color:#111b21;background:#fff;align-self:flex-end;box-shadow:0 1px 0 #0001;animation:pop .3s both;position:relative}
+.msg small{display:block;font-weight:700;font-size:12.5px}
+.msg.me{align-self:flex-start;background:#d9fdd3}
+.msg.sys{align-self:center;background:#fff6c9;font-size:13px;color:#54656f;text-align:center;max-width:92%}
+.msg.th{align-self:center;background:#0b141aee;color:#fdf6ec;font-style:italic;border:2px dashed #ffffff55;border-radius:22px;text-align:center;max-width:94%;padding:8px 14px}
+.msg.th small{color:var(--sun);font-style:normal}
+.msg .img{margin:4px 0;border-radius:8px;overflow:hidden;background:#cfd8dc;aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.msg .img svg{width:100%;height:100%}
+.msg .img em{position:absolute;bottom:6px;inset-inline:6px;background:#000a;color:#fff;font-style:normal;font-weight:700;font-size:13px;border-radius:6px;padding:2px 6px;text-align:center}
+.typing{align-self:flex-end;background:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.skip{font-size:14px;color:var(--soft);text-decoration:underline;min-height:44px}
+</style>
+
+<style>
+.panel{background:var(--card);color:var(--cink);border-radius:24px;padding:20px 18px;box-shadow:0 10px 30px #0006;animation:pop .4s both}
+.panel h3{font-size:26px;color:#0c3640;margin-bottom:6px}
+.panel p{margin:6px 0}
+.fb{display:grid;gap:10px;margin:12px 0 16px}
+.fb div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border-radius:14px;padding:10px 12px}
+.fb div svg{width:30px;height:30px}
+.fb b{display:block;font-size:14px;color:#a2401f}
+.fb span{font-size:16px}
+.sortItem{background:#fff;border-radius:16px;padding:12px 14px;margin:10px 0}
+.sortItem .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border-radius:99px;padding:8px 16px;min-height:44px;font-weight:500;background:#eef3f4;color:var(--cink);border:2px solid transparent}
+.opt:hover{border-color:#0c364055}
+.opt.sel{background:#0c3640;color:#fff}
+.opt.fit{background:#ffe08a;border-color:#c99a2a}
+.opt.good{background:#bdeedd;border-color:#2c8f6c}
+.res{margin-top:8px;font-size:15px;background:#f6efe2;border-radius:12px;padding:8px 12px;animation:pop .3s both}
+.res b{color:#0c3640}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.legend div{background:#0c3640;color:#fff;border-radius:14px;padding:8px 12px;font-size:14px}
+.legend b{color:var(--sun);display:block}
+.clues{display:grid;gap:8px;margin:12px 0}
+.clue{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;animation:pop .4s both}
+.clue svg{width:28px;height:28px;flex:none}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mrow{background:#fff;border-radius:16px;padding:12px 14px;margin:10px 0}
+.mrow .who{display:flex;gap:10px;align-items:center;font-weight:700}
+.mrow .who .m{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#eef3f4;flex:none}
+.mrow q{display:block;font-style:italic;margin:6px 0}
+</style>
+
+<style>
+#take{background:linear-gradient(180deg,#0e4350,var(--bg2))}
+.endhead{text-align:center;padding:26px 16px 8px}
+.endhead small{color:var(--sun);font-weight:700;letter-spacing:0}
+.endhead h2{font-size:clamp(32px,7vw,50px);margin:6px 0}
+.tk{display:grid;gap:14px}
+.tk .box{background:#ffffff0f;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.tk .box h3{font-size:22px;color:var(--sun);margin-bottom:8px}
+.tk .big{background:var(--sun);color:#3a2a00;border:0}
+.tk .big h3{color:#3a2a00}
+.tk .big p{font-size:clamp(19px,3.6vw,24px);font-weight:500;margin:0;line-height:1.45}
+.tk ul{margin:0;padding-inline-start:20px}
+.tk li{margin:6px 0}
+.sayline{background:var(--card);color:var(--cink);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:18px;font-weight:500}
+.tk textarea{width:100%;min-height:90px;border-radius:14px;border:0;padding:12px;font:16px Rubik;background:#fff;color:var(--cink);margin-top:8px}
+.tm{display:grid;gap:8px}
+.tm button{display:flex;gap:12px;align-items:center;text-align:right;background:#ffffff12;border-radius:14px;padding:10px 14px;min-height:52px}
+.tm button:hover{background:#ffffff22}
+.tm button svg{width:26px;height:26px;flex:none;color:var(--sky)}
+.tm small{display:block;color:var(--soft);font-size:13px}
+.endsgrid{display:flex;flex-wrap:wrap;gap:8px}
+.endsgrid span{border-radius:99px;padding:4px 12px;font-size:14px;background:#ffffff14}
+.endsgrid span.got{background:var(--sun);color:#3a2a00;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+</style>
+
+<style>
+#journey .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{background:#ffffff0f;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center}
+.bdg svg{width:64px;height:64px}
+.bdg b{display:block;margin-top:6px}
+.bdg small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.bdg.off{opacity:.45;filter:grayscale(1)}
+.skills{display:grid;gap:10px;margin-bottom:24px}
+.sk{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center}
+.sk .bar{margin:0}
+.sk em{font-style:normal;color:var(--soft);font-size:14px}
+#journey h2{font-size:30px;margin:6px 0 12px}
+#journey .intro{color:var(--soft);margin:0 0 18px}
+</style>
+
+<style>
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.modal .panel{max-width:440px;width:100%}
+.modal input{width:100%;min-height:48px;border-radius:12px;border:2px solid #0c364033;padding:8px 12px;font:16px Rubik;margin:8px 0}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;margin-top:10px}
+.modal .btn.alt{color:var(--cink);box-shadow:inset 0 0 0 2px #0c364033}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 60px));visibility:hidden;background:var(--card);color:var(--cink);border-radius:20px;padding:10px 18px 10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0007;z-index:60;transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 24px)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast svg{width:48px;height:48px;flex:none}
+.toast small{display:block;color:#a2401f;font-weight:700;font-size:12px}
+</style>
+
+<section id="play" class="screen">
+  <div class="top">
+    <button class="ico" id="toMap" aria-label="חזרה למפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <h3 id="playTitle"></h3>
+    <button class="ico muteBtn" aria-label="השתקת צלילים"></button>
+  </div>
+  <div id="stage"></div>
+</section>
+
+<section id="take" class="screen">
+  <div class="top">
+    <button class="ico" id="toMap2" aria-label="חזרה למפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <h3>מה אני לוקח/ת איתי?</h3>
+    <button class="ico muteBtn" aria-label="השתקת צלילים"></button>
+  </div>
+  <div class="wrap" id="takeBody"></div>
+</section>
+
+<section id="journey" class="screen">
+  <div class="top">
+    <button class="ico" id="toMap3" aria-label="חזרה למפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <h3>המסע שלי</h3>
+    <button class="ico muteBtn" aria-label="השתקת צלילים"></button>
+  </div>
+  <div class="wrap" id="jBody"></div>
+</section>
+
+<div class="modal" id="modal"><div class="panel" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======== DATA ======== */
+const LOOKS={
+ you:{m:{skin:'#e9b48c',hair:'#3b2416',st:'short',shirt:'#ff6b4a'},f:{skin:'#e9b48c',hair:'#3b2416',st:'long',shirt:'#ff6b4a'}},
+ friend:{m:{skin:'#c68a5d',hair:'#1b120c',st:'curly',shirt:'#3fb8c9'},f:{skin:'#c68a5d',hair:'#1b120c',st:'pony',shirt:'#3fb8c9'}},
+ daniel:{skin:'#f3caa4',hair:'#9a5a2a',st:'short',shirt:'#ffd166'},
+ yoav:{skin:'#dba57b',hair:'#222',st:'buzz',shirt:'#6c8cff'},
+ maya:{skin:'#b47a52',hair:'#2a1a10',st:'bun',shirt:'#ff9ec4'},
+ mom:{skin:'#e9b48c',hair:'#5a3a22',st:'long',shirt:'#8aa6b8',adult:1},
+ rina:{skin:'#f0c39c',hair:'#b9b2a6',st:'bun',shirt:'#a98bd6',adult:1},
+ bff:{m:{skin:'#f2c9a3',hair:'#c8752f',st:'short',shirt:'#9b7bff'},f:{skin:'#f2c9a3',hair:'#c8752f',st:'long',shirt:'#9b7bff'}},
+ ron:{skin:'#8d5a3b',hair:'#111',st:'curly',shirt:'#ff8c42'}
+};
+const NAMES={you:`{אתה|את}`,friend:`{עומר|נועה}`,daniel:`דניאל`,yoav:`יואב`,maya:`מאיה`,mom:`אמא`,rina:`רינה, היועצת`,bff:`{גיא|ליה}`,ron:`רון`};
+
+const CH1={
+ id:1,start:'c1_intro',
+ endings:{leave:'הדלת שנסגרה מבחוץ',adult:'כשהמבוגרים נכנסו לתמונה',private:'השיחה שאף אחד לא ראה',act:'הכיסא הריק'},
+ nodes:{
+ c1_intro:{type:'scene',place:'home',where:`בבית, יום שלישי, 20:40`,cast:['you'],beats:[
+  ['n',`ישבת מול שיעורי הבית במתמטיקה כשהטלפון רטט.`],
+  ['n',`ועוד פעם. ועוד פעם.`],
+  ['t',`מה זה? 14 הודעות?`,'o'],
+  ['n',`{הרמת|הרמת} את הטלפון.`]
+ ],next:'c1_chat1'},
+
+ c1_chat1:{type:'chat',group:'הכיתה האמיתית 🔥',sub:'9 משתתפים',msgs:[
+  ['sys',`דניאל הוסיף אותך לקבוצה`],
+  ['daniel',`ברוכים הבאים לקבוצה הכי טובה בשכבה`],
+  ['yoav',`סוף סוף בלי כל החופרים`],
+  ['daniel',`רק החבר'ה. ושאף אחד לא יספר בכיתה 🤫`],
+  ['maya',`👋`],
+  ['t',`רגע. {עומר|נועה} לא פה. {החבר הכי טוב שלי|החברה הכי טובה שלי} לא בקבוצה.`],
+  ['t',`אם אשאל, אולי יחשבו שאני {נודניק|נודניקית}. ואם לא אשאל?`]
+ ],dec:'ההוספה לקבוצה',q:`מה {אתה|את} {עושה|עושה}?`,choices:[
+  {t:`לשאול בקבוצה: ״למה {עומר|נועה} לא פה?״`,reply:`למה {עומר|נועה} לא פה?`,set:{d1:'ask'},tr:1,sk:['decide'],
+   cons:`שאלת בקבוצה למה {עומר|נועה} לא שם, וקיבלת עקיצה מדניאל.`,
+   fb:{why:`רצית להבין מה קורה ולא לנחש. אולי גם הרגשת נאמנות.`,gain:`עכשיו כולם יודעים ש{אתה שם לב|את שמה לב}. לא העמדת פנים.`,cost:`שאלה מול כולם יכולה להיתפס כביקורת. מי שפתח את הקבוצה עלול להתגונן.`,others:`דניאל אולי הרגיש שתופסים אותו. מאיה, ששתקה, אולי הרגישה הקלה שמישהו שאל.`,alt:`אפשר לשאול את דניאל בפרטי, בלי קהל, ולתת לו לענות בלי ״לאבד פנים״.`},next:'c1_chat1a'},
+  {t:`לשלוח 😂 ולהמשיך. אולי זו סתם קבוצה לכמה ימים.`,reply:`😂`,set:{d1:'quiet'},tr:0,sk:['decide'],
+   cons:`שלחת 😂 ונשארת בשקט. הקבוצה המשיכה כרגיל.`,
+   fb:{why:`רצון טבעי להיות בפנים ולא לעשות עניין ממשהו שאולי הוא כלום.`,gain:`נכנסת לקבוצה בלי לבלוט ובלי ריב.`,cost:`אם הקבוצה תהפוך לפוגענית, יהיה קשה יותר להגיד משהו אחרי שכבר ״{היית|היית} בפנים״.`,others:`אם {עומר|נועה} {יגלה|תגלה}, {הוא עשוי|היא עשויה} לתהות למה לא שאלת.`,alt:`אפשר להישאר בקבוצה וגם לבדוק בעדינות, בפרטי, מה קורה.`},next:'c1_chat1b'},
+  {t:`לכתוב ל{עומר|נועה} בפרטי: ״ראית שיש קבוצה חדשה?״`,set:{d1:'private'},tr:0,sk:['decide'],
+   cons:`כתבת ל{עומר|נועה} בפרטי, {והוא ענה|והיא ענתה} שלא {יודע|יודעת} על שום קבוצה. אחר כך התברר שכן.`,
+   fb:{why:`רצית לשמור על {החבר|החברה} שלך בלי להסתבך מול כולם.`,gain:`לא עשית סצנה, ופנית ישירות לאדם שהכי חשוב לך פה.`,cost:`אם {הוא עוד לא ידע|היא עוד לא ידעה}, ההודעה הזאת יכולה להיות הדרך שבה {הוא יגלה|היא תגלה} שהשאירו {אותו|אותה} בחוץ.`,others:`ל{עומר|נועה} זה יכול להרגיש כמו דאגה, וגם כמו עוד תזכורת כואבת.`,alt:`אפשר קודם להבין מה קורה בקבוצה, ואז להחליט אם ואיך לספר.`},next:'c1_chat1c'}
+ ]},
+ c1_chat1a:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['daniel',`כי זו לא קבוצה של כל הכיתה 🙄`],
+  ['yoav',`{הוא חופר|היא חופרת} ברמות. {תן|תני} לנשום`],
+  ['daniel',`{אתה בקטע?|את בקטע?} לא נוח לך, {אתה יכול|את יכולה} לצאת`],
+  ['t',`הלב שלי דפק. אף אחד אחר לא כתב כלום.`]
+ ],next:'c1_night'},
+ c1_chat1b:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['daniel',`חחח בדיוק`],
+  ['maya',`מה התוכנית למחר בהפסקה?`],
+  ['yoav',`כדורגל. בלי מי שלא יודע לבעוט 😏`],
+  ['t',`זה נראה תמים. סתם קבוצה. נכון?`]
+ ],next:'c1_night'},
+ c1_chat1c:{type:'chat',group:`{עומר|נועה}`,av:'friend',sub:'{מחובר|מחוברת}',msgs:[
+  ['you',`ראית שיש קבוצה חדשה?`],
+  ['friend',`איזו קבוצה?`],
+  ['friend',`לא {יודע|יודעת} על מה {אתה מדבר|את מדברת} 🤷 {הולך|הולכת} לישון, לילה`],
+  ['t',`{הוא נשמע|היא נשמעה} {רגיל|רגילה}. אולי באמת {הוא לא יודע|היא לא יודעת}.`]
+ ],next:'c1_night'},
+
+ c1_night:{type:'chat',group:'הכיתה האמיתית 🔥',sub:'9 משתתפים',msgs:[
+  ['sys',`למחרת בערב · 47 הודעות שלא נקראו`],
+  ['yoav',`תראו מה צילמתי בספורט`,{img:`כש{אתה מנסה להיות מגניב|את מנסה להיות מגניבה}`}],
+  ['daniel',`חחחחחחח אני מת`],
+  ['daniel',`יואב אגדה`],
+  ['sys',`3 אנשים הגיבו 😂`],
+  F=>F.d1==='ask'&&['daniel',`מי שלא צוחק יוצא מהקבוצה חחח (זה בשבילך 😉)`],
+  F=>F.d1!=='ask'&&['daniel',`מי שלא צוחק יוצא מהקבוצה חחח`],
+  ['t',`זה {עומר|נועה} בתמונה. {הוא מעד|היא מעדה} בשיעור ספורט.`,'w']
+ ],next:'c1_sort'},
+
+ c1_sort:{type:'sort',title:`עובדה, פרשנות או השערה?`,
+  intro:`המחשבות רצות מהר. רגע לפני שמגיבים, בואו נעצור. איזו מהמחשבות האלה היא עובדה, איזו פרשנות ואיזו השערה על העתיד?`,
+  items:[
+   {t:`יואב שלח תמונה של {עומר|נועה} עם כיתוב מעליב.`,a:'fact',why:`זה קרה, ואפשר לראות את זה בצ׳אט.`},
+   {t:`כולם בקבוצה חושבים שזה מצחיק.`,a:'interp',why:`רק שלושה מתוך תשעה הגיבו. שתיקה של השאר יכולה לומר הרבה דברים, גם אי־נוחות.`},
+   {t:`אם אכתוב משהו, יוציאו אותי מיד.`,a:'guess',why:`אולי. אבל זה ניחוש על מה שיקרה, לא משהו שכבר קרה.`},
+   {t:`דניאל כתב ״מי שלא צוחק יוצא״.`,a:'fact',why:`זה מה שכתוב. אם הוא התכוון ברצינות או בצחוק, זו כבר פרשנות.`},
+   {t:`{עומר|נועה} בחיים לא {יראה|תראה} את זה.`,a:'guess',why:`ניחוש. צילומי מסך עוברים מהר.`},
+   {t:`זה רק צחוק, זה לא באמת פוגע.`,a:'interp',why:`זה ההסבר שאנחנו נותנים. מי שבתמונה אולי מרגיש אחרת לגמרי.`}
+  ],outro:`הפחד שלך אמיתי. אבל חלק ממה שמזין אותו הן פרשנויות והשערות, לא עובדות. כשמפרידים ביניהן, קל יותר לבחור.`,next:'c1_d2'},
+
+ c1_d2:{type:'chat',group:'הכיתה האמיתית 🔥',sub:'9 משתתפים',prev:'c1_night',msgs:[
+  ['t',`כולם מחכים. הסמן מהבהב.`]
+ ],dec:'התמונה בקבוצה',q:`מה {אתה|את} {עושה|עושה}?`,choices:[
+  {t:`לכתוב בקבוצה: ״די, זה לא מצחיק. תמחקו את התמונה.״`,reply:`די, זה לא מצחיק. תמחקו את התמונה.`,set:{d2:'spoke'},tr:2,sk:['decide'],
+   cons:`כתבת ״די״ מול כולם. דניאל עקץ, יואב מחק את התמונה, ומאיה כתבה לך תודה בפרטי.`,
+   fb:{why:`התחושה שמשהו לא בסדר הייתה חזקה יותר מהפחד.`,gain:`עמדת מאחורי מה {שאתה חושב|שאת חושבת}. אחרים אולי ירגישו שמותר גם להם.`,cost:`יכול להיות שיצחקו עלייך או {שתהפוך|שתהפכי} למטרה הבאה.`,others:`דניאל עלול להרגיש מותקף מול כולם ולהתבצר. מי ששתק אולי הרגיש הקלה.`,alt:`אפשר גם לפנות ליואב בפרטי ולבקש שימחק, בלי קהל.`},next:'c1_d2a'},
+  {t:`״חחח טוב, עברנו נושא. מי ראה את המשחק אתמול?״`,reply:`חחח טוב עברנו נושא. מי ראה את המשחק אתמול?`,set:{d2:'deflect'},tr:1,sk:['decide'],
+   cons:`ניסית להחליף נושא. השיחה זזה, אבל התמונה נשארה.`,
+   fb:{why:`רצית לעצור את זה בלי עימות.`,gain:`השיחה זזה ולא {נחשפת|נחשפת}.`,cost:`התמונה נשארה, ואף אחד לא שמע שזה פוגע.`,others:`אם {עומר|נועה} {יראה|תראה}, {הוא לא יידע|היא לא תדע} שזה הפריע לך.`,alt:`אפשר לשלב: להחליף נושא בקבוצה וגם לבקש מיואב בפרטי שימחק.`},next:'c1_d2b'},
+  {t:`לא לכתוב כלום ולהשתיק את הקבוצה.`,set:{d2:'silent',hurt:1},tr:0,sk:['decide'],
+   cons:`השתקת את הקבוצה. לא השתתפת, אבל גם לא עצרת.`,
+   fb:{why:`לא רצית להשתתף, וגם לא להסתבך.`,gain:`לא פגעת ולא נחשפת. אין סיכון מיידי.`,cost:`בקבוצה, שתיקה נראית לפעמים כמו הסכמה. מי שפוגע מרגיש שאין התנגדות.`,others:`ייתכן שעוד מישהו בקבוצה שותק ומרגיש בדיוק כמוך.`,alt:`אפשר לשתוק בקבוצה ולפעול מחוצה לה: לדבר עם מישהו, לפנות בפרטי.`},next:'c1_d2c'},
+  {t:`לשלוח 😂, רק כדי לא לבלוט.`,reply:`😂`,set:{d2:'laughed',hurt:1},tr:-1,sk:['decide'],
+   cons:`שלחת 😂 כדי לא לבלוט. {עומר|נועה} {ראה|ראתה} את זה.`,
+   fb:{why:`הפחד להישאר בחוץ הוא מהחזקים שיש, בגיל הזה ובכל גיל.`,gain:`שייכות. אף אחד לא שם עלייך עין.`,cost:`האימוג׳י נשאר. אם {עומר|נועה} {יראה|תראה}, {הוא יראה|היא תראה} גם אותו.`,others:`יואב מרגיש שהבדיחה הצליחה. {עומר|נועה} רואה עוד אדם אחד שצוחק.`,alt:`גם אחרי צעד כזה אפשר לתקן. הבחירה הבאה עדיין שלך.`},next:'c1_d2d'}
+ ]},
+ c1_d2a:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['daniel',`וואו, {רגיש|רגישה} 🙄`],
+  ['yoav',`זה צחוק {אחי|אחותי}, {תירגע|תירגעי}`],
+  ['sys',`יואב מחק הודעה`],
+  ['yoav',`נו מחקתי. מה אתם עושים מזה סיפור`],
+  ['sys',`הודעה פרטית ממאיה: ״תודה שכתבת. גם לי זה הפריע, פשוט לא העזתי.״`],
+  ['t',`נשמתי עמוק. עשיתי את זה. והידיים עדיין רועדות.`]
+ ],next:'c1_school'},
+ c1_d2b:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['maya',`ראיתי! איזה גול בסוף`],
+  ['yoav',`רגע, לא הגבת על התמונה שלי 😏`],
+  ['daniel',`כן כן, {תגיב|תגיבי} חח`],
+  ['t',`זה לא עבד עד הסוף. התמונה עדיין שם.`]
+ ],next:'c1_school'},
+ c1_d2c:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['sys',`הקבוצה הושתקה`],
+  ['t',`שקט. אבל אני {יודע|יודעת} שזה ממשיך שם, בלי קשר אליי.`],
+  ['t',`אני מנסה לחזור לשיעורים. המחשבה לא עוזבת.`]
+ ],next:'c1_school'},
+ c1_d2d:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['daniel',`סוף סוף {מישהו|מישהי} עם חוש הומור`],
+  ['yoav',`אמרתי לכם שזה גאוני`],
+  ['t',`קיבלתי לייק מדניאל. למה זה לא מרגיש טוב?`]
+ ],next:'c1_school'},
+
+ c1_school:{type:'scene',place:'yard',where:`בחצר, ההפסקה הגדולה`,cast:['friend'],beats:[
+  ['n',`למחרת, בהפסקה הגדולה.`],
+  ['n',`{עומר|נועה} {יושב|יושבת} על הספסל ליד הברזייה. לבד. עם הטלפון.`,null,'friend','s']
+ ],next:'c1_detect'},
+
+ c1_detect:{type:'detect',who:'friend',title:`{בלש|בלשית} רגשות`,
+  intro:`לפני שניגשים: מה ייתכן ש{עומר|נועה} {מרגיש|מרגישה}? הסתכלו על הרמזים ובחרו את כל הרגשות שנראים לכם אפשריים.`,
+  clues:[`{יושב|יושבת} לבד, למרות שבדרך כלל {משחק|משחקת} עם כולם.`,`כשעברת ליד, {הרים|הרימה} את הראש ומיד {הוריד|הורידה} אותו.`,`{גולל|גוללת} בטלפון מהר, בלי לעצור על כלום.`,`כשמישהו צחק בקרבת מקום, הכתפיים {שלו|שלה} התכווצו.`],
+  emo:['עצב','בושה','כעס','בדידות','עייפות','שעמום','עלבון','פחד'],fit:['עצב','בושה','בדידות','עלבון','כעס'],
+  reveal:`הרמזים מתאימים לכמה רגשות: אולי בושה, אולי עלבון, אולי כעס, ואולי כמה מהם ביחד. ויכול להיות {שהוא סתם עייף|שהיא סתם עייפה}. מבחוץ אפשר לנחש. כדי לדעת באמת, צריך לשאול.`,next:'c1_meet'},
+
+ c1_meet:{type:'scene',place:'yard',where:`בחצר, על הספסל`,cast:['you','friend'],beats:[
+  ['n',`ניגשת {והתיישבת|והתיישבת} {לידו|לידה}.`],
+  ['you',`היי. הכול טוב?`],
+  ['friend',`כן, בטח. למה שלא יהיה?`,'f'],
+  F=>F.d1==='private'&&['t',`אתמול {הוא כתב|היא כתבה} לי שלא {יודע|יודעת} על שום קבוצה.`,'t'],
+  ['ev',`המסך של הטלפון {שלו|שלה} נדלק. צילום מסך. מהקבוצה.`],
+  ['friend',`...טוב. אני {יודע|יודעת} על הקבוצה. שלחו לי צילומי מסך כבר ביום הראשון.`,'s'],
+  ['friend',`עשיתי כאילו אני לא {יודע|יודעת}. חשבתי שאם לא אראה שזה מזיז לי, זה ייגמר.`,'s'],
+  F=>F.d2==='spoke'&&['friend',`ראיתי מה כתבת. ...לא ציפיתי.`,'w'],
+  F=>F.d2==='deflect'&&['friend',`ראיתי שניסית להחליף נושא.`,'n'],
+  F=>F.d2==='silent'&&['friend',`ראיתי {שאתה|שאת} בקבוצה. לא ראיתי שכתבת משהו.`,'s'],
+  F=>F.d2==='laughed'&&['friend',`ראיתי גם את ה־😂 שלך.`,'s'],
+  ['t',`{הוא ידע|היא ידעה} כל הזמן הזה.`,'w']
+ ],
+ pov:{who:'friend',btn:`לעבור לנעליים של {עומר|נועה}: מה {הוא עבר|היא עברה} אתמול בלילה?`,title:`הלילה של {עומר|נועה}`,beats:[
+  ['n',`יום ראשון, 22:00. בחדר {שלו|שלה}.`],
+  ['t',`צילום מסך מאחת הבנות: ״רק {שתדע|שתדעי}״. קבוצה חדשה. כל החבר'ה. גם {החבר הכי טוב שלי|החברה הכי טובה שלי}.`,'s'],
+  ['t',`אם אראה שזה פוגע בי, יצחקו עוד יותר. אז אני {מחליט|מחליטה}: לעשות כאילו לא ראיתי.`,'a'],
+  F=>F.d1==='private'&&['t',`ואז הגיעה ההודעה: ״ראית שיש קבוצה חדשה?״. כתבתי ״איזו קבוצה?״. לא הייתי {מוכן|מוכנה} שגם {הוא|היא} {יראה|תראה} כמה זה כואב.`,'s'],
+  ['t',`כל ערב אני {בודק|בודקת} את צילומי המסך ומחכה לראות אם מישהו יגיד משהו.`,'w'],
+  F=>F.d2==='spoke'&&['t',`ואז מישהו כתב ״די״. זה היה {הוא|היא}. בכיתי, אבל בכי מסוג אחר.`,'f'],
+  F=>F.d2==='laughed'&&['t',`ואז ראיתי את ה־😂. מכל האנשים, דווקא {הוא|היא}.`,'s'],
+  F=>(F.d2==='silent'||F.d2==='deflect')&&['t',`{הוא|היא} בקבוצה. {הוא רואה|היא רואה} הכול. ולא {אומר|אומרת} כלום. אולי {גם הוא|גם היא} {חושב|חושבת} שזה מצחיק?`,'s'],
+  ['t',`מחר אשב לבד. ככה לפחות אני {זה שבוחר|זו שבוחרת}.`,'n']
+ ]},
+ dec:'השיחה על הספסל',q:`מה {אתה אומר|את אומרת}?`,choices:[
+  {t:`״הייתי בקבוצה ולא עשיתי מספיק. אני {מצטער|מצטערת}.״`,set:{d3:'own'},tr:2,sk:['decide','repair'],repair:1,
+   cons:`לקחת אחריות מול {עומר|נועה}. זה לא מחק את מה שהיה, אבל פתח שיחה.`,
+   fb:{why:`ראית את הפער בין מה שרצית להיות לבין מה שקרה, ובחרת לא להסתתר ממנו.`,gain:`{עומר|נועה} {שומע|שומעת} שמישהו רואה את מה {שהוא עובר|שהיא עוברת}.`,cost:`להודות זה לא נעים. ויש סיכוי {שהוא עדיין יכעס|שהיא עדיין תכעס}, וזה בסדר.`,others:`להרבה אנשים, התנצלות כנה חשובה יותר מהסבר ארוך.`,alt:`אפשר גם להתחיל בשאלה: ״איך זה בשבילך?״, ולהקשיב לפני שמסבירים.`},next:'c1_meet_own'},
+  {t:`״למה לא אמרת לי {שאתה יודע|שאת יודעת}?״`,set:{d3:'ask'},tr:1,sk:['decide','facts'],ask:1,
+   cons:`שאלת למה {הוא הסתיר|היא הסתירה}, וגילית שהבושה גרמה {לו|לה} לשתוק.`,
+   fb:{why:`רצית להבין, ואולי גם הרגשת קצת פגיעה שלא שיתפו אותך.`,gain:`נוצרה הזדמנות לשמוע את הצד {שלו|שלה}.`,cost:`אם השאלה נשמעת כמו האשמה, {הוא עלול|היא עלולה} להתגונן.`,others:`למי שנפגע, לפעמים קשה לספר. הבושה משתיקה.`,alt:`״אני {מבין|מבינה} למה אולי לא רצית לספר. אני כאן אם {תרצה|תרצי}.״`},next:'c1_meet_ask'},
+  {t:`״{עזוב|עזבי}, זו סתם קבוצה מטופשת. אל {תתייחס|תתייחסי}.״`,set:{d3:'minimize',hurt:1},tr:-1,sk:['decide'],
+   cons:`ניסית להרגיע, ו{עומר|נועה} {הרגיש|הרגישה} שלא {מבינים|מבינים} {אותו|אותה}.`,
+   fb:{why:`רצית להקל עלי{ו|ה}, להראות שזה לא כזה נורא.`,gain:`זה נשמע מרגיע, ופוטר את שניכם משיחה קשה.`,cost:`״אל {תתייחס|תתייחסי}״ יכול להישמע כמו ״הרגש שלך לא חשוב״.`,others:`מי שנפגע עלול להרגיש עוד יותר לבד: גם {החבר הכי טוב|החברה הכי טובה} לא {מבין|מבינה}.`,alt:`במקום להקטין, אפשר לתקף: ״זה באמת מגעיל. אני {מבין|מבינה} למה זה פוגע.״`},next:'c1_meet_min'}
+ ]},
+ c1_meet_own:{type:'scene',place:'yard',where:`בחצר, על הספסל`,cast:['you','friend'],beats:[
+  F=>F.d2==='laughed'&&['friend',`ה־😂 הזה כאב. דווקא ממך.`,'s'],
+  ['friend',`...תודה שאמרת את זה. זה לא מוחק, אבל זה עוזר.`,'f'],
+  ['n',`{הוא הזיז|היא הזיזה} את התיק ופינה לך עוד מקום על הספסל.`]
+ ],next:'c1_eve'},
+ c1_meet_ask:{type:'scene',place:'yard',where:`בחצר, על הספסל`,cast:['you','friend'],beats:[
+  ['friend',`כי התביישתי. ולא רציתי {שתצטרך|שתצטרכי} לבחור ביני לבינם.`,'s'],
+  ['t',`לא חשבתי על זה ככה. {הוא שמר|היא שמרה} עליי?`,'t'],
+  ['friend',`עכשיו {אתה יודע|את יודעת}. מה {שתעשה|שתעשי} עם זה, זה שלך.`,'n']
+ ],next:'c1_eve'},
+ c1_meet_min:{type:'scene',place:'yard',where:`בחצר, על הספסל`,cast:['you','friend'],beats:[
+  ['friend',`קל לך להגיד. {אתה|את} בפנים.`,'a'],
+  ['n',`{הוא קם|היא קמה} {והלך|והלכה} לכיתה לפני הצלצול.`],
+  ['t',`רציתי להרגיע. למה זה יצא הפוך?`,'w']
+ ],next:'c1_eve'},
+
+ c1_eve:{type:'chat',group:'הכיתה האמיתית 🔥',sub:'9 משתתפים',msgs:[
+  ['sys',`באותו ערב`],
+  ['daniel',`חבר'ה, רעיון: מחר אף אחד לא יושב ליד {עומר|נועה}. אתגר 😎`],
+  ['yoav',`חחח אני בפנים`],
+  ['sys',`2 אנשים הגיבו 👍`],
+  F=>F.d2==='spoke'&&['sys',`מאיה יצאה מהקבוצה`],
+  F=>F.d2!=='spoke'&&['maya',`אני לא בטוחה...`],
+  ['daniel',`מי שלא בפנים, שיגיד עכשיו`],
+  ['t',`זה כבר לא בדיחה. זה חרם.`,'a'],
+  F=>(F.d3==='own'||F.d3==='ask')&&['t',`והיום {הוא סיפר|היא סיפרה} לי מה {הוא עובר|היא עוברת}.`],
+  F=>F.d3==='minimize'&&['t',`ואני עוד {שומע|שומעת} את ״קל לך להגיד״ בראש.`]
+ ],dec:'האתגר של דניאל',q:`מה {אתה|את} {עושה|עושה}?`,choices:[
+  {t:`לכתוב ״אני לא בפנים״ ולצאת מהקבוצה.`,reply:`אני לא בפנים. ואני {יוצא|יוצאת} מהקבוצה.`,set:{d4:'leave'},sk:['decide'],
+   cons:`אמרת ״אני לא בפנים״ ויצאת מהקבוצה.`,
+   fb:{why:`ברור לך שזה עבר גבול, ו{אתה|את} לא {מוכן|מוכנה} להיות חלק מזה.`,gain:`הצהרה ברורה. כולם יודעים איפה {אתה עומד|את עומדת}.`,cost:`יצאת, והקבוצה עלולה להמשיך בלעדייך, עם פחות מישהו שמתנגד מבפנים.`,others:`לחלק מהשותקים זה יכול לתת אומץ. דניאל עלול להרגיש נבגד.`,alt:`אפשר גם לפעול מחוץ לצ׳אט: לדבר עם {מבוגר|מבוגרת}, או לוודא ש{עומר|נועה} לא {יישאר|תישאר} לבד מחר.`},next:'c1_leave'},
+  {t:`לצלם מסך ולהראות למבוגר: לאמא, ומחר ליועצת.`,set:{d4:'adult'},sk:['decide'],
+   cons:`סיפרת לאמא, והיועצת התערבה בלי לחשוף את שמך.`,
+   fb:{why:`הבנת שזה גדול מכדי לפתור לבד.`,gain:`מישהו עם יותר כוח והשפעה יודע מה קורה.`,cost:`חשש אמיתי שיקראו לך ״{מלשין|מלשינה}״. וגם: הסיפור יוצא משליטתך.`,others:`ל{עומר|נועה} זה יכול להביא הקלה וגם מבוכה: עכשיו מבוגרים יודעים.`,alt:`אפשר לשתף את {עומר|נועה} לפני שפונים למבוגר, כדי {שלא ירגיש|שלא תרגיש} שמחליטים עלי{ו|ה}.`},next:'c1_adult'},
+  {t:`לכתוב לדניאל בפרטי: ״זה הולך רחוק מדי. בוא נעצור.״`,set:{d4:'private'},sk:['decide','pov'],
+   cons:`דיברת עם דניאל בפרטי, והאתגר בוטל.`,
+   fb:{why:`חשבת שבלי קהל יהיה לדניאל קל יותר לסגת.`,gain:`פנייה ישירה למי שיכול לעצור את זה, בלי להשפיל אותו.`,cost:`אין שום ביטחון שהוא יקשיב. ואם לא, אף אחד לא ראה שהתנגדת.`,others:`דניאל אולי יופתע, ואולי יכעס. לפעמים מי שמוביל צריך דרך לרדת מהעץ.`,alt:`אפשר לשלב: לדבר איתו בפרטי, ואם זה לא עוזר, לפנות למבוגר.`},next:'c1_priv'},
+  {t:`לא לכתוב כלום, אבל מחר לשבת ליד {עומר|נועה} בכל זאת.`,set:{d4:'act'},sk:['decide'],
+   cons:`לא כתבת דבר, אבל החלטת לשבת ליד {עומר|נועה}.`,
+   fb:{why:`לא רצית להתעמת בצ׳אט, אבל גם לא לנטוש.`,gain:`פעולה שקטה ומשמעותית, בלי מלחמת הודעות.`,cost:`בצ׳אט זה נראה כאילו הסכמת. מחר {תצטרך|תצטרכי} לעמוד בזה מול כולם.`,others:`ל{עומר|נועה} זה יכול להיות כל ההבדל: לא לשבת לבד.`,alt:`אפשר גם להגיד את זה בקול. לפעמים מילה אחת מעודדת עוד אנשים.`},next:'c1_act'}
+ ]},
+ c1_leave:{type:'chat',cont:1,group:'הכיתה האמיתית 🔥',msgs:[
+  ['daniel',`וואו. דרמה`],
+  ['sys',`יצאת מהקבוצה`],
+  ['t',`הטלפון שקט. פתאום שקט מאוד.`]
+ ],next:'c1_morning'},
+ c1_adult:{type:'scene',place:'home',where:`בבית, במטבח`,cast:['you','mom'],beats:[
+  ['n',`{הראית|הראית} לאמא את צילומי המסך.`],
+  ['you',`אם {יידעו|יידעו} שזה אני, אני {מלשין|מלשינה}.`,'w'],
+  ['mom',`יש הבדל בין להלשין כדי שמישהו ייענש, לבין לספר כדי שמישהו יפסיק להיפגע.`,'n'],
+  ['mom',`נדבר מחר עם רינה, היועצת. בלי שמך, אם זה מה {שתרצה|שתרצי}.`,'h'],
+  ['t',`קצת יותר קל לנשום.`,'f']
+ ],next:'c1_morning'},
+ c1_priv:{type:'chat',group:'דניאל',av:'daniel',sub:'מחובר',msgs:[
+  ['you',`זה הולך רחוק מדי. בוא נעצור.`],
+  F=>F.d2==='spoke'&&['daniel',`שוב {אתה|את}? 🙄`],
+  F=>F.d2==='laughed'&&['daniel',`מה קרה לך? אתמול צחקת`],
+  F=>F.d2!=='spoke'&&F.d2!=='laughed'&&['daniel',`חח למה בפרטי? {תכתוב|תכתבי} בקבוצה אם יש לך אומץ`],
+  ['sys',`דניאל מקליד...`],
+  ['sys',`דניאל מקליד...`],
+  ['daniel',`...טוב. אני אחשוב על זה.`],
+  ['t',`הוא הקליד הרבה זמן בשביל ״אחשוב על זה״.`,'t']
+ ],next:'c1_morning'},
+ c1_act:{type:'scene',place:'home',where:`בבית, לפני השינה`,cast:['you'],beats:[
+  ['t',`אני לא {כותב|כותבת} כלום. אבל {החלטתי|החלטתי} משהו.`,'t'],
+  ['n',`{כיבית|כיבית} את המסך.`]
+ ],next:'c1_morning_act'},
+
+ c1_morning:{type:'scene',place:'class',where:`בכיתה, בוקר למחרת`,cast:['friend'],beats:[
+  ['n',`בוקר למחרת. {עומר|נועה} {נכנס|נכנסת} לכיתה.`],
+  F=>F.d3==='minimize'&&['t',`אתמול {הוא הלך|היא הלכה} ממני {כועס|כועסת}. עכשיו יש הזדמנות.`,'w'],
+  ['n',`{הוא מסתכל|היא מסתכלת} רגע לכיוונך.`,null,'friend','w']
+ ],dec:'הבוקר שאחרי',q:`מה {אתה|את} {עושה|עושה}?`,choices:[
+  {t:`לשבת {לידו|לידה}, כאילו זה הכי טבעי בעולם.`,set:{d5:'sit'},tr:1,sk:['decide','repair'],repair:1,cons:`ישבת ליד {עומר|נועה}, בלי לעשות מזה עניין.`,
+   fb:{why:`לפעמים מעשה פשוט אומר יותר ממילים.`,gain:`{עומר|נועה} לא {לבד|לבד}, וגם לא {צריך|צריכה} לדבר על זה עכשיו.`,cost:`אם יש משהו שצריך להיאמר (התנצלות, שאלה), הוא עדיין מחכה.`,others:`אחרים רואים שמישהו בחר צד, בלי מילים.`,alt:`אפשר לשבת וגם לומר משפט אחד קצר.`},next:'c1_backstage'},
+  {t:`לגשת ולהגיד: ״אני איתך. גם אם זה לא נוח.״`,set:{d5:'say'},tr:2,sk:['decide','repair'],repair:1,cons:`אמרת ל{עומר|נועה} במפורש {שאתה|שאת} {איתו|איתה}.`,
+   fb:{why:`רצית {שהוא יידע|שהיא תדע} בוודאות, בלי לנחש.`,gain:`מילים ברורות לא משאירות מקום לפרשנות.`,cost:`זה חשוף. אחרים עלולים לשמוע ולהגיב.`,others:`ל{עומר|נועה} משפט כזה יכול להישאר בזיכרון הרבה זמן.`,alt:`אם קשה לדבר, אפשר לכתוב פתק או הודעה.`},next:'c1_backstage'},
+  {t:`לתת {לו|לה} מרחב. אולי {הוא צריך|היא צריכה} קצת שקט.`,set:{d5:'space'},tr:0,sk:['decide','facts'],cons:`נתת ל{עומר|נועה} מרחב, וחיכית {שהוא יבוא|שהיא תבוא}.`,
+   fb:{why:`כבוד לרצון של האחר. לא כולם רוצים תשומת לב כשכואב.`,gain:`{הוא|היא} לא {מרגיש|מרגישה} לחץ.`,cost:`מרחק יכול להתפרש גם כאדישות, בעיקר אחרי אתמול.`,others:`{עומר|נועה} אולי {מחכה|מחכה} לסימן, ואולי באמת {צריך|צריכה} שקט. קשה לדעת בלי לשאול.`,alt:`״{תרצה|תרצי} שאשב איתך, או שבא לך קצת שקט?״ שאלה אחת חוסכת ניחוש.`},next:'c1_backstage'}
+ ]},
+ c1_morning_act:{type:'scene',place:'class',where:`בכיתה, בוקר למחרת`,cast:['you','friend','yoav'],beats:[
+  ['n',`{עומר|נועה} {נכנס|נכנסת}. כולם מסתכלים על הכיסא הריק {לידו|לידה}.`],
+  ['n',`{קמת|קמת}, {לקחת|לקחת} את התיק והתיישבת שם.`,null,'friend','o'],
+  ['yoav',`וואו. {מישהו פספס|מישהי פספסה} את האתגר?`,'l'],
+  ['n',`כמה צחקו. כולם מחכים לראות מה {תענה|תעני}.`]
+ ],dec:'העקיצה של יואב',q:`מה {אתה עונה|את עונה} ליואב?`,choices:[
+  {t:`״לא פספסתי. פשוט לא בא לי.״`,set:{d5:'firm'},tr:1,sk:['decide'],cons:`ענית ליואב בבירור: לא פספסת, פשוט לא בא לך.`,
+   fb:{why:`רצית שיהיה ברור שזו בחירה, לא טעות.`,gain:`גבול ברור, בלי להעליב.`,cost:`יואב עלול להמשיך לעקוץ.`,others:`מי ששקל לשבת אתכם אולי קיבל עכשיו אומץ.`,alt:`אפשר גם להזמין: ״יש פה עוד כיסא.״`},next:'c1_backstage'},
+  {t:`לחייך ולא לענות.`,set:{d5:'smile'},tr:1,sk:['decide'],cons:`חייכת ולא ענית. הישיבה דיברה בשבילך.`,
+   fb:{why:`לא רצית להיכנס לוויכוח מול כולם.`,gain:`לא נתת ליואב במה. העקיצה נשארה בלי תשובה.`,cost:`יש מי שיפרש את השתיקה כמבוכה.`,others:`{עומר|נועה} {ראה|ראתה} ש{אתה|את} {נשאר|נשארת}, גם כשצוחקים.`,alt:`משפט קצר ורגוע יכול להוסיף ביטחון.`},next:'c1_backstage'},
+  {t:`״גם {אתה|את} {מוזמן|מוזמנת}, יש פה עוד כיסא.״ (ליואב)`,set:{d5:'invite'},tr:2,sk:['decide','pov'],cons:`הזמנת את יואב לשבת איתכם, והוא נשאר בלי מילים.`,
+   fb:{why:`ניסית להפוך את ה״נגד״ ל״ביחד״.`,gain:`קשה לצחוק על מי שמזמין אותך.`,cost:`יואב עלול לצחוק על ההזמנה, ו{עומר|נועה} אולי לא {רוצה|רוצה} אותו {לידו|לידה}.`,others:`ל{עומר|נועה} כדאי היה אולי לשאול קודם.`,alt:`אפשר להזמין את מאיה, שנראה שגם לה לא נוח.`},next:'c1_backstage'}
+ ]},
+
+ c1_backstage:{type:'match',title:`מאחורי הקלעים`,
+  intro:`לכל אחד בסיפור הזה הייתה מחשבה שהובילה אותו. התאימו לכל מחשבה את הרגש שנראה לכם שמסתתר מאחוריה.`,
+  rows:[
+   {who:'daniel',th:`אם אני לא אחליט מי בפנים, מישהו יחליט עליי.`,opts:['פחד','שמחה','שעמום'],best:'פחד',act:`פותח קבוצות סגורות ומוביל ״אתגרים״.`},
+   {who:'yoav',th:`כשכולם צוחקים מהבדיחות שלי, מרגישים שאני קיים.`,opts:['צורך שיראו אותו','כעס','עצב'],best:'צורך שיראו אותו',act:`מגזים בבדיחות, גם על חשבון אחרים.`},
+   {who:'maya',th:`אם אכתוב משהו, אני אהיה הבאה בתור.`,opts:['גאווה','פחד','קנאה'],best:'פחד',act:`שותקת, ומרגישה רע עם השתיקה.`}
+  ],outro:`אפשר להבין למה מישהו מתנהג כך בלי להצדיק את ההתנהגות שלו. ההבנה עוזרת לבחור איך להגיב.`,next:'c1_route'},
+ c1_route:{type:'route',to:F=>({leave:'c1_e_leave',adult:'c1_e_adult',private:'c1_e_private',act:'c1_e_act'})[F.d4]},
+
+ c1_e_leave:{type:'end',end:'leave',place:'class',where:`בכיתה, כמה ימים אחר כך`,cast:['you','friend','daniel'],beats:[
+  ['n',`בלי הקבוצה, פתאום יש הרבה שקט בטלפון.`],
+  F=>F.d2==='spoke'?['n',`מתברר שלא {היית|היית} {היחיד|היחידה}: גם מאיה ועוד שניים יצאו באותו לילה.`]:['n',`מתברר שמאיה יצאה מהקבוצה כמה דקות אחרייך. היא לא אמרה כלום, רק חייכה אלייך במסדרון.`],
+  ['daniel',`נו, איך החיים מחוץ לקבוצה?`,'a'],
+  ['t',`צביטה. כן, אני קצת {מתגעגע|מתגעגעת} להיות בפנים. וזה מבלבל.`,'w'],
+  F=>END5(F),F=>ENDF(F)]},
+ c1_e_adult:{type:'end',end:'adult',place:'class',where:`בכיתה, למחרת`,cast:['rina','yoav','friend'],beats:[
+  ['n',`למחרת, רינה היועצת נכנסה לכיתה. היא לא הזכירה שמות, לא את שלך ולא של אף אחד.`],
+  ['rina',`יש קבוצות שמתחילות כצחוק ונגמרות בפגיעה. בואו נדבר על מה שקורה כשזה קורה.`,'n'],
+  ['n',`בהפסקה שמעת את יואב לוחש: ״מי הלשין?״`,null,'yoav','a'],
+  ['t',`הבטן התהפכה. אבל ההודעה על האתגר כבר נמחקה.`,'w'],
+  ['friend',`רינה דיברה איתי. היה מביך שמבוגרים יודעים... אבל גם הקלה.`,'f'],
+  F=>END5(F),F=>ENDF(F)]},
+ c1_e_private:{type:'end',end:'private',place:'yard',where:`בחצר, למחרת`,cast:['daniel','friend'],beats:[
+  ['n',`בבוקר, הודעה בקבוצה מדניאל: ״האתגר בוטל. סתם.״ בלי הסבר.`],
+  ['n',`בהפסקה הוא ניגש אלייך. לבד.`],
+  ['daniel',`בכיתה ד׳ עשו לי בדיוק את זה. קבוצה בלעדיי. שנה שלמה.`,'s'],
+  ['daniel',`חשבתי שאם אני אהיה זה שמחליט מי בפנים, זה לא יקרה לי שוב.`,'w'],
+  ['t',`זה מסביר הרבה. זה לא הופך את מה שהוא עשה לבסדר. שני הדברים נכונים.`,'t'],
+  F=>END5(F),F=>ENDF(F)]},
+ c1_e_act:{type:'end',end:'act',place:'class',where:`בכיתה, אותו בוקר`,cast:['friend','yoav','maya'],beats:[
+  F=>F.d5==='firm'&&['yoav',`טוב, טוב. {מה אתה נלחץ|מה את נלחצת}.`,'n'],
+  F=>F.d5==='smile'&&['n',`יואב חיכה לתגובה. היא לא הגיעה. הוא הסתובב.`],
+  F=>F.d5==='invite'&&['yoav',`...מה?`,'o'],
+  F=>F.d5==='invite'&&['n',`יואב לא התיישב. אבל הוא גם לא צחק יותר.`],
+  ['n',`ואז מאיה הזיזה את הכיסא שלה, ובאה גם היא לשולחן שלכם.`,null,'maya','h'],
+  ['t',`לא עצרתי את הקבוצה. אבל {עומר|נועה} לא {ישב|ישבה} לבד.`,'h'],
+  F=>ENDF(F)]}
+ }
+};
+function END5(F){return ({sit:['n',`{התיישבת|התיישבת} ליד {עומר|נועה}. {הוא הזיז|היא הזיזה} את התיק כדי לפנות לך מקום.`],say:['you',`אני איתך. גם אם זה לא נוח.`,'h'],space:['n',`נתת {לו|לה} מרחב. בהפסקה {הוא ניגש|היא ניגשה} אלייך {בעצמו|בעצמה}.`]})[F.d5]||null}
+function ENDF(F){const t=F.trust;
+ if(t>=4)return['friend',`{אתה יודע|את יודעת} מה היה הכי קשה? לא הקבוצה. המחשבה שאני לבד. ואני לא.`,'h'];
+ if(t>=1)return['friend',`זה עוד מוזר לי. אבל אני {שמח|שמחה} {שאתה|שאת} פה.`,'f'];
+ return['friend',`אני {צריך|צריכה} קצת זמן. זה לא נגדך... או אולי קצת כן. נראה.`,'s'];}
+
+const TAKE1={
+ leave:{insight:`שייכות שמחייבת לפגוע במישהו אחר גובה מחיר גם ממך. מותר להתגעגע לקבוצה ובו בזמן לדעת שיצאת ממנה מסיבה טובה.`,lesson:`כשבוחרים לצאת ממקום, כדאי לבדוק: מי עוד נשאר שם לבד? היציאה היא התחלה, לא סוף.`,say:`אני לא רוצה להיות בקבוצה שצוחקת על חברים שלי. זה לא נגדכם, זה בשבילי.`,q:`היה פעם מקום שרצית להיות בו, למרות שמשהו בו לא הרגיש לך נכון? מה עזר לך להחליט?`},
+ adult:{insight:`לספר למבוגר כדי לעצור פגיעה זה לא הלשנה. הלשנה נועדה להעניש; פנייה לעזרה נועדה להגן.`,lesson:`כשפגיעה גדולה מדי כדי לפתור אותה לבד, בקשת עזרה היא חלק מהפתרון ולא כישלון. ואם אפשר, כדאי לשתף קודם את מי שנפגע.`,say:`אני לא {בא|באה} להפליל אף אחד. אני רוצה שזה ייפסק.`,q:`למי היית פונה במצב כזה? מה היה עוזר לך לפנות?`},
+ private:{insight:`אפשר להבין למה אדם התנהג בצורה מסוימת בלי להצדיק את ההתנהגות שלו.`,lesson:`שיחה שקטה, בלי קהל, משנה לפעמים יותר מעימות מול כולם, כי לאדם לא צריך ״לשמור על הפנים״.`,say:`אני לא {תוקף|תוקפת} אותך. אני {חושב|חושבת} שזה הולך רחוק מדי, ואני מקווה שגם {אתה מרגיש|את מרגישה} את זה.`,q:`מתי עדיף לך לדבר עם מישהו בפרטי, ומתי חשוב להגיד משהו מול כולם?`},
+ act:{insight:`לא חייבים לנצח את כולם. לפעמים מספיק שאדם אחד יידע שהוא לא לבד. מעשה קטן יכול לשבור תחושת ״כולם נגדי״.`,lesson:`כשקשה לדבר, אפשר לפעול: לשבת ליד, להזמין, לשמור מקום. פעולה שקטה היא גם עמדה.`,say:`שמרתי לך מקום.`,q:`מה עוזר לך לעשות משהו שנראה לך נכון, גם כשלא בטוח שזה יצליח?`}
+};
+const EXTRA1=F=>(F.d2==='laughed'||F.d3==='minimize')?`הכוונה שלנו לא תמיד זהה להשפעה שיש למילים שלנו (או לאימוג׳י שלנו) על אחרים.`:(F.d1==='private'?`לפעמים מי שנפגע מעמיד פנים שהכול בסדר. ״הכול טוב״ לא תמיד אומר שהכול טוב.`:'');
+
+const CH2={
+ id:2,start:'c2_intro',
+ endings:{new:'מסורת של יום שלישי',join:'השכונה של {גיא|ליה}',boundary:'חברות עם גבולות',hide:'השקט שבינינו'},
+ nodes:{
+ c2_intro:{type:'scene',place:'home',where:`בבית, יום ראשון בערב`,cast:['you'],beats:[
+  ['n',`כבר שלוש שנים, בכל יום חמישי, זה אותו דבר: {אתה|את} ו{גיא|ליה}, פופקורן ומרתון סרטים עד שההורים מכבים את האור.`],
+  ['n',`ביום חמישי האחרון {גיא|ליה} {ביטל|ביטלה}. וגם בזה שלפניו.`],
+  ['t',`השבוע זה יקרה. אני כבר {בוחר|בוחרת} סרטים.`,'h']
+ ],next:'c2_chat1'},
+
+ c2_chat1:{type:'chat',group:`{גיא|ליה}`,av:'bff',sub:`{מחובר|מחוברת}`,msgs:[
+  ['you',`אז חמישי? בחרתי 3 סרטים 🍿`],
+  ['bff',`אוף`],
+  ['bff',`סורי, {לא יכול|לא יכולה} גם השבוע 😕`],
+  ['bff',`משהו קרה`],
+  ['t',`שוב? זו הפעם השלישית ברצף.`,'s']
+ ],dec:'הביטול השלישי',q:`מה {אתה עונה|את עונה}?`,choices:[
+  {t:`״אוקיי 👍״`,reply:`אוקיי 👍`,set:{d1:'ok'},tr:0,sk:['decide'],
+   cons:`ענית ״אוקיי 👍״ ושמרת את האכזבה בבטן.`,
+   fb:{why:`לא רצית להיראות {נזקק|נזקקת} או לעשות סצנה.`,gain:`השיחה נשארה רגועה, בלי ריב.`,cost:`אכזבה לא נעלמת כשלא אומרים אותה. היא מחכה לרגע אחר.`,others:`{גיא|ליה} אולי {הרגיש|הרגישה} הקלה, ואולי {חשב|חשבה} שזה בכלל לא משנה לך.`,alt:`אפשר לכבד את הביטול וגם לומר שזה מאכזב: ״חבל, חיכיתי לזה.״`},next:'c2_c1a'},
+  {t:`״אה, יש לך תוכניות יותר טובות? 🙂״`,reply:`אה, יש לך תוכניות יותר טובות? 🙂`,set:{d1:'sarc',hurt:1},tr:-1,sk:['decide'],
+   cons:`ענית בעקיצה, ו{גיא|ליה} {התנתק|התנתקה}.`,
+   fb:{why:`הכאב יצא בצורת עקיצה. ככה זה קורה הרבה: קל יותר לעקוץ מאשר להגיד ״נפגעתי״.`,gain:`הוצאת משהו מהבטן, ו{גיא|ליה} {יודע|יודעת} שזה הפריע לך.`,cost:`עקיצה מזמינה התגוננות, לא שיחה. מה שבאמת רצית לומר נשאר בחוץ.`,others:`אם קורה ל{גיא|ליה} משהו קשה, העקיצה יכולה להרגיש כמו עוד מכה.`,alt:`לקרוא לרגש בשם שלו: ״זה מבאס אותי. משהו קורה?״`},next:'c2_c1b'},
+  {t:`״קרה משהו? הכול בסדר?״`,reply:`קרה משהו? הכול בסדר?`,set:{d1:'ask'},tr:1,sk:['decide','facts'],ask:1,
+   cons:`שאלת אם הכול בסדר, ו{גיא|ליה} {רמז|רמזה} שיש דברים בבית.`,
+   fb:{why:`סקרנות במקום מסקנה. ״משהו קרה״ יכול להיות הרבה דברים.`,gain:`השארת דלת פתוחה, בלי האשמה.`,cost:`גם כששואלים, לא תמיד מקבלים תשובה מלאה, וזה יכול לתסכל.`,others:`ל{גיא|ליה} השאלה יכולה להרגיש כמו מקום בטוח, גם אם {הוא עוד לא מוכן|היא עוד לא מוכנה} לספר.`,alt:`אחרי שמקשיבים, אפשר לשתף גם את האכזבה שלך.`},next:'c2_c1c'}
+ ]},
+ c2_c1a:{type:'chat',cont:1,group:`{גיא|ליה}`,msgs:[
+  ['bff',`תודה {שאתה מבין|שאת מבינה} ❤️`],
+  ['sys',`{גיא|ליה} {התנתק|התנתקה}`],
+  ['t',`״{מבין|מבינה}״? אני בכלל לא {מבין|מבינה}.`,'w']
+ ],next:'c2_story'},
+ c2_c1b:{type:'chat',cont:1,group:`{גיא|ליה}`,msgs:[
+  ['bff',`מה? זה לא ככה`],
+  ['bff',`{עזוב|עזבי}`],
+  ['sys',`{גיא|ליה} {התנתק|התנתקה}`],
+  ['t',`עכשיו גם {הוא כועס|היא כועסת} עליי?`,'w']
+ ],next:'c2_story'},
+ c2_c1c:{type:'chat',cont:1,group:`{גיא|ליה}`,msgs:[
+  ['bff',`סתם... דברים בבית.`],
+  ['bff',`אספר לך מתי שהוא. {מבטיח|מבטיחה}`],
+  ['t',`דברים בבית? מה זה אומר?`,'t']
+ ],next:'c2_story'},
+
+ c2_story:{type:'chat',group:'סטורי',av:'bff',sub:`{גיא|ליה}`,msgs:[
+  ['sys',`יום חמישי בערב · סטורי חדש מ{גיא|ליה}`],
+  ['bff',`האחים מהשכונה 🏀`,{img:`האחים מהשכונה 🏀`,pic:'court'}],
+  ['sys',`רון הגיב ❤️🔥`],
+  ['t',`״האחים מהשכונה״? איזו שכונה? {הוא גר|היא גרה} שלושה בתים ממני.`,'o'],
+  ['t',`וזה רון מו׳2. מאז מתי הם חברים?`,'a']
+ ],next:'c2_sort'},
+
+ c2_sort:{type:'sort',title:`עובדה, פרשנות או השערה?`,
+  intro:`הלב דופק והראש כבר כותב סיפור שלם. בואו נפריד: מה באמת ידוע, ומה הקנאה מוסיפה?`,
+  items:[
+   {t:`{גיא|ליה} {ביטל|ביטלה} שלושה ימי חמישי ברצף.`,a:'fact',why:`זה קרה. אפשר לספור.`},
+   {t:`{הוא החליף|היא החליפה} אותי ברון.`,a:'interp',why:`זה ההסבר שהכאב נותן. ייתכן שיש הסברים אחרים שעוד לא ידועים לך.`},
+   {t:`בסטורי {גיא|ליה} ורון משחקים כדורסל.`,a:'fact',why:`זה מה שרואים בתמונה.`},
+   {t:`{הוא שיקר|היא שיקרה} לי {כשאמר|כשאמרה} ״משהו קרה״.`,a:'interp',why:`אולי באמת קרה משהו. העובדה היא רק {שהוא לא פירט|שהיא לא פירטה}.`},
+   {t:`בעוד חודש כבר לא נהיה חברים בכלל.`,a:'guess',why:`ניחוש על העתיד, שנולד מפחד.`},
+   {t:`רון יותר מגניב ממני, ולכן {הוא מעדיף|היא מעדיפה} אותו.`,a:'interp',why:`השוואה שמגיעה מקנאה. היא אומרת יותר על איך {אתה מרגיש|את מרגישה} מאשר על {גיא|ליה}.`}
+  ],outro:`קנאה היא רגש אמיתי ומוכר. בדרך כלל היא אומרת ״משהו חשוב לי ואני {מפחד|מפחדת} לאבד אותו״. אבל הסיפור שהיא מספרת הוא פרשנות, לא עובדה.`,next:'c2_school'},
+
+ c2_school:{type:'scene',place:'yard',where:`בחצר, יום ראשון`,cast:['you','bff','ron'],beats:[
+  ['n',`ביום ראשון, בהפסקה.`],
+  ['n',`{גיא|ליה} {יוצא|יוצאת} מהכיתה {והולך|והולכת} ישר לרון. הם צוחקים על משהו.`,null,'bff','h'],
+  ['ron',`נו, ראית את הזריקה שלי בחמישי? אגדה.`,'l'],
+  ['t',`פעם {הוא היה הולך|היא הייתה הולכת} ישר אליי.`,'s']
+ ],dec:'בהפסקה',q:`מה {אתה|את} {עושה|עושה}?`,choices:[
+  {t:`לגשת אליהם: ״אפשר להצטרף?״`,set:{d2:'join'},tr:1,sk:['decide'],
+   cons:`ניגשת ושאלת אם אפשר להצטרף. רון קיבל אותך יפה, אבל הרגשת קצת {זר|זרה}.`,
+   fb:{why:`עדיף להיות שם ולראות מה קורה מאשר לדמיין מבחוץ.`,gain:`אומץ קטן שפותח הזדמנות. אולי רון בכלל נחמד.`,cost:`יכול להיות {שתרגיש זר|שתרגישי זרה} בשיחה שכבר יש לה בדיחות פנימיות.`,others:`ל{גיא|ליה} זה יכול להיות מפתיע ומשמח, או מביך, אם {הוא עוד לא סיפר|היא עוד לא סיפרה} לך משהו.`,alt:`אפשר גם לבקש זמן רק לשניכם, בלי להתחרות על תשומת הלב.`},next:'c2_s2a'},
+  {t:`להתעלם מ{גיא|ליה} כל היום, {שירגיש|שתרגיש} איך זה.`,set:{d2:'cold',hurt:1},tr:-1,sk:['decide'],
+   cons:`התעלמת מ{גיא|ליה} יום שלם, ו{הוא שלח|היא שלחה} לך: ״{אתה כועס|את כועסת} עליי?״`,
+   fb:{why:`כשנפגעים, יש דחף להחזיר באותו מטבע ולהגן על עצמנו מעוד פגיעה.`,gain:`הרגשת שליטה במקום חוסר אונים.`,cost:`{גיא|ליה} לא {יודע|יודעת} למה. שתיקה כעונש לא מסבירה כלום, רק מרחיקה.`,others:`אם {הוא כבר מרגיש|היא כבר מרגישה} לבד עם משהו, ההתעלמות מעמיקה את זה.`,alt:`אפשר לקחת מרחק כדי להירגע, ולהגיד את זה: ״אני {צריך|צריכה} רגע, נדבר אחר כך.״`},next:'c2_s2b'},
+  {t:`להגיד למאיה: ״{גיא|ליה} {השתנה|השתנתה} לגמרי. {רודף|רודפת} אחרי המקובלים.״`,set:{d2:'gossip',hurt:1},tr:-1,sk:['decide'],
+   cons:`התלוננת על {גיא|ליה} מול מאיה, ושמעת ממנה משהו שלא ידעת.`,
+   fb:{why:`צריך לפרוק את התסכול, וקל יותר לדבר על מישהו מאשר איתו.`,gain:`הקלה רגעית, והרגשה שמישהו בצד שלך.`,cost:`מה שנאמר על מישהו עלול להגיע אליו, ובגרסה גרועה יותר.`,others:`אם {גיא|ליה} {ישמע|תשמע} מה אמרת, {הוא עלול להרגיש|היא עלולה להרגיש} שגם {אתה|את} {נגדו|נגדה}.`,alt:`אפשר לשתף מישהו קרוב בתחושה, בלי לשפוט: ״אני {מתגעגע אליו|מתגעגעת אליה}.״`},next:'c2_s2c'}
+ ]},
+ c2_s2a:{type:'scene',place:'yard',where:`בחצר`,cast:['you','bff','ron'],beats:[
+  ['ron',`בטח! {אתה משחק|את משחקת}?`,'h'],
+  ['bff',`...כן, {בוא|בואי}!`,'f'],
+  ['n',`רון ו{גיא|ליה} מדברים על ״האימון של חמישי בגבעה״ ועל ״השכן מקומה 3״. {אתה לא מכיר|את לא מכירה} אף אחד מהם.`],
+  ['t',`איזו גבעה? מה {הוא עושה|היא עושה} בגבעה בימי חמישי?`,'t']
+ ],next:'c2_detect'},
+ c2_s2b:{type:'chat',group:`{גיא|ליה}`,av:'bff',sub:`{מחובר|מחוברת}`,msgs:[
+  ['sys',`באותו ערב`],
+  ['bff',`{אתה כועס|את כועסת} עליי?`],
+  ['bff',`?`],
+  ['t',`כן. לא. אני לא {יודע|יודעת}.`,'w'],
+  ['t',`השארתי את זה על ״נקרא״.`,'s']
+ ],next:'c2_detect'},
+ c2_s2c:{type:'scene',place:'yard',where:`בחצר`,cast:['you','maya'],beats:[
+  ['maya',`באמת? מוזר...`,'t'],
+  ['maya',`ראיתי {אותו|אותה} ביום חמישי {יוצא|יוצאת} מהחדר של היועצת. עם עיניים אדומות.`,'w'],
+  ['t',`יועצת? עיניים אדומות? ואני אמרתי {שהוא רודף|שהיא רודפת} אחרי המקובלים.`,'w'],
+  ['maya',`אל {תדאג|תדאגי}, אני לא אספר לאף אחד מה אמרת.`,'n'],
+  ['t',`״לא אספר״. למה זה לא מרגיע?`,'s']
+ ],next:'c2_detect'},
+
+ c2_detect:{type:'detect',who:'bff',title:`{בלש|בלשית} רגשות`,btn:`להמשיך בסיפור`,
+  intro:`בשיעור חשבון ישבת שני שולחנות מאחורי {גיא|ליה}. מה ייתכן {שהוא מרגיש|שהיא מרגישה}? בחרו את כל מה שנראה לכם אפשרי.`,
+  clues:[`{מפהק|מפהקת} שוב ושוב, ופעמיים כמעט {נרדם|נרדמה} על השולחן.`,`{שכח|שכחה} את שיעורי הבית, ו{גיא|ליה} אף פעם לא {שוכח|שוכחת}.`,`כשהמורה שאלה ״איך היה בסוף השבוע?״, {הוא הסתכל|היא הסתכלה} מהחלון.`,`על התיק {שלו|שלה} תלוי מחזיק מפתחות חדש, עם שני מפתחות שונים.`],
+  emo:['עייפות','דאגה','עצב','בלבול','בושה','שמחה','אדישות','גאווה'],fit:['עייפות','דאגה','עצב','בלבול','בושה'],
+  reveal:`הרמזים מתאימים לעייפות, לדאגה ואולי לעצב. שני מפתחות על אותו מחזיק יכולים לרמוז על שני בתים, אבל זה רק ניחוש. נראה שמשהו אצל {גיא|ליה} השתנה. ייתכן שזה בכלל לא קשור אלייך.`,next:'c2_phone'},
+
+ c2_phone:{type:'scene',place:'yard',where:`ליד השער, אחרי הצלצול`,cast:['you','bff'],beats:[
+  ['n',`אחרי הצלצול עברת ליד השער. {גיא|ליה} {עמד|עמדה} עם הגב אלייך, {מדבר|מדברת} בטלפון.`],
+  ['bff',`כן, אבא. אז אני אצלך מחמישי עד שבת?... כן, אני אביא את הבגדים.`,'w'],
+  ['bff',`...לא, זה בסדר. אני {מתרגל|מתרגלת} לזה.`,'s'],
+  ['ev',`{הוא הסתובב|היא הסתובבה}, {ראה|ראתה} אותך {וניתק|וניתקה} מהר.`],
+  ['bff',`...שמעת?`,'o'],
+  ['t',`״אצלך מחמישי״? אבא {שלו|שלה} לא גר בבית?`,'t']
+ ],
+ pov:{who:'bff',place:'home',btn:`לעבור לנעליים של {גיא|ליה}: מה קורה {אצלו|אצלה} בימי חמישי?`,title:`יום חמישי של {גיא|ליה}`,beats:[
+  ['n',`לפני חודש. מטבח. אמא ואבא יושבים מולי עם פרצופים רציניים.`],
+  ['t',`״אנחנו נפרדים. זה לא בגללך.״ כולם אומרים את המשפט הזה. אף אחד לא מסביר מה עושים איתו.`,'s'],
+  ['t',`מעכשיו, מחמישי עד שבת אני אצל אבא. דירה חדשה בשכונה אחרת, ריח של צבע. אני לא {מכיר|מכירה} שם אף אחד.`,'w'],
+  ['t',`ביום חמישי הראשון ישבתי לבד בחדר הריק. ואז רון, שגר בבניין, דפק בדלת עם כדור.`,'n'],
+  ['t',`כשאני {משחק|משחקת}, אני לא {חושב|חושבת} על כלום. זה הדבר היחיד שעושה את ימי חמישי לנסבלים.`,'h'],
+  F=>F.d1==='sarc'&&['t',`״יש לך תוכניות יותר טובות?״ הלוואי שהיו לי תוכניות. היה לי רק תיק עם בגדים.`,'s'],
+  F=>F.d2==='cold'&&['t',`ועכשיו {הוא לא מדבר|היא לא מדברת} איתי בכלל. אולי גם את זה הרסתי.`,'s'],
+  F=>F.d2==='join'&&['t',`והיום {הוא בא|היא באה} לשחק איתנו. כמעט סיפרתי. כמעט.`,'f'],
+  ['t',`למה לא סיפרתי? כי אם אגיד את זה בקול, זה יהיה אמיתי. וכי לא רציתי שירחמו עליי.`,'s'],
+  ['t',`אני {מתגעגע|מתגעגעת} לימי חמישי של פעם. לפופקורן. {אליו|אליה}.`,'s']
+ ]},
+ dec:'אחרי השיחה בטלפון',q:`מה {אתה אומר|את אומרת}?`,choices:[
+  {t:`״לא שמעתי הכול. אבל אם קורה משהו בבית, אני פה.״`,set:{d3:'open'},tr:2,sk:['decide','empathy'],repair:1,
+   cons:`אמרת {שאתה|שאת} פה {בשבילו|בשבילה}, בלי ללחוץ לספר.`,
+   fb:{why:`שמת לב שמשהו גדול קורה, והחלטת שהחברות חשובה יותר מהעלבון.`,gain:`{גיא|ליה} {יודע|יודעת} שיש מקום בטוח לספר, בקצב {שלו|שלה}.`,cost:`האכזבה שלך מהביטולים עוד לא נאמרה, והיא עלולה לחזור אחר כך.`,others:`למי שמתבייש במה שקורה בבית, ״אני פה״ בלי שאלות זה לפעמים בדיוק מה שצריך.`,alt:`אפשר להציע גם משהו קטן ומעשי: ללכת יחד הביתה, לשבת יחד מחר.`},next:'c2_r_open'},
+  {t:`״לא שמעתי כלום״, ולתת {לו|לה} לספר {כשירצה|כשתרצה}.`,set:{d3:'wait'},tr:0,sk:['decide'],
+   cons:`עשית כאילו לא שמעת, כדי לשמור על הפרטיות {שלו|שלה}.`,
+   fb:{why:`כבוד לפרטיות. זה הסיפור {שלו|שלה}, {והוא יחליט|והיא תחליט} מתי לספר אותו.`,gain:`{גיא|ליה} לא {נאלץ|נאלצת} לדבר לפני {שהוא מוכן|שהיא מוכנה}.`,cost:`שניכם יודעים ששמעת. העמדת הפנים יכולה ליצור עוד שתיקה ביניכם.`,others:`{הוא אולי ירגיש|היא אולי תרגיש} הקלה, ואולי {יתהה|תתהה} אם בכלל אכפת לך.`,alt:`אפשר לכבד פרטיות ובכל זאת לומר: ״שמעתי קצת. לא אשאל, אבל אני פה.״`},next:'c2_r_wait'},
+  {t:`״{אתה מבטל|את מבטלת} לי כל הזמן ולא {מספר|מספרת} לי כלום. מה, אני לא {מספיק טוב|מספיק טובה}?״`,set:{d3:'confront',hurt:1},tr:-1,sk:['decide'],
+   cons:`התפרצת בגלל הביטולים, ו{גיא|ליה} {צעק|צעקה} בחזרה, ואז {סיפר|סיפרה} הכול בבכי.`,
+   fb:{why:`כל מה שהצטבר, קנאה, עלבון ובלבול, יצא בבת אחת.`,gain:`סוף סוף אמרת מה שהציק לך. לפעמים התפרצות פותחת שיחה שהייתה תקועה.`,cost:`ברגע של כעס קשה לשמוע מה קורה לאחר. ולמילים שנאמרות בכעס יש הד.`,others:`{גיא|ליה} {שומע|שומעת} האשמה, דווקא כש{קשה לו|קשה לה} הכי הרבה.`,alt:`לעצור, לנשום, ולתאר את הרגש בלי האשמה. בדיוק את זה נתרגל עוד מעט.`},next:'c2_r_conf'}
+ ]},
+ c2_r_open:{type:'scene',place:'yard',where:`ליד השער`,cast:['you','bff'],beats:[
+  ['bff',`...ההורים שלי נפרדו. לפני חודש.`,'s'],
+  ['bff',`מחמישי עד שבת אני אצל אבא, בגבעה. רון גר שם. הוא... עוזר.`,'w'],
+  ['bff',`לא סיפרתי כי לא ידעתי איך.`,'s'],
+  ['t',`כל ימי חמישי האלה... ואני חשבתי שזה עליי.`,'t']
+ ],next:'c2_build'},
+ c2_r_wait:{type:'scene',place:'yard',where:`בדרך הביתה, יומיים אחר כך`,cast:['you','bff'],beats:[
+  ['n',`עברו יומיים. אף אחד מכם לא הזכיר את הטלפון.`],
+  ['n',`ביום שלישי, בדרך הביתה, {גיא|ליה} {עצר|עצרה} פתאום.`],
+  ['bff',`אני {יודע|יודעת} ששמעת. ותודה שלא שאלת.`,'f'],
+  ['bff',`ההורים שלי נפרדו. מחמישי עד שבת אני אצל אבא, בגבעה. רון גר שם.`,'s'],
+  ['t',`{הוא סיפר|היא סיפרה} בזמן {שלו|שלה}. ואני כמעט {התפוצצתי|התפוצצתי} מסקרנות.`,'t']
+ ],next:'c2_build'},
+ c2_r_conf:{type:'scene',place:'yard',where:`ליד השער`,cast:['you','bff'],beats:[
+  ['bff',`{אתה לא יודע|את לא יודעת} כלום על מה שקורה לי!`,'a'],
+  ['n',`שקט. כמה ילדים הסתובבו להסתכל.`],
+  ['bff',`ההורים שלי נפרדו, בסדר? אני {ישן|ישנה} אצל אבא בכל חמישי. ורון הוא היחיד שאני {מכיר|מכירה} שם.`,'s'],
+  ['n',`{הוא ניגב|היא ניגבה} את העיניים מהר.`],
+  ['t',`המילים שלי עוד תלויות באוויר. ״לא {מספיק טוב|מספיק טובה}״. זה בכלל לא היה עליי.`,'w']
+ ],next:'c2_build'},
+
+ c2_build:{type:'build',title:`לפני השיחה הגדולה`,
+  intro:`{אתה רוצה|את רוצה} לדבר עם {גיא|ליה} גם על מה {שאתה מרגיש|שאת מרגישה}, בלי להאשים ובלי להעמיס. בנו משפט משלושה חלקים.`,
+  slots:[
+   {lead:`אני {מרגיש|מרגישה}...`,opts:[
+    {t:`{עצוב|עצובה} וקצת {מקנא|מקנאה}`,ok:1,why:`זה רגש. כשמשתפים רגש, לאחר קל יותר להבין במקום להתגונן.`},
+    {t:`{שאתה חבר גרוע|שאת חברה גרועה}`,ok:0,why:`זה נשמע כמו רגש, אבל בעצם זה שיפוט של האחר. ״אני {מרגיש|מרגישה} ש...״ הוא הרבה פעמים האשמה בתחפושת.`},
+    {t:`בסדר, לא משנה`,ok:0,why:`לגיטימי, אבל זה לא מה שקורה בפנים. ככה {גיא|ליה} לא {יוכל|תוכל} לדעת.`}]},
+   {lead:`כש...`,opts:[
+    {t:`ימי חמישי שלנו נעלמו ולא ידעתי למה`,ok:1,why:`תיאור של מה שקרה, בלי הכללות ובלי ניחושים.`},
+    {t:`{אתה תמיד|את תמיד} עם רון`,ok:0,why:`״תמיד״ ו״אף פעם״ הן הכללות. האחר ימהר להוכיח שזה לא נכון, במקום להקשיב.`},
+    {t:`{אתה מתעלם|את מתעלמת} ממני`,ok:0,why:`זו פרשנות של ההתנהגות, לא תיאור שלה. אולי {הוא|היא} בכלל לא {מתעלם|מתעלמת}.`}]},
+   {lead:`ואני {רוצה|רוצה}...`,opts:[
+    {t:`שנמצא זמן חדש שמתאים לשנינו`,ok:1,why:`בקשה ברורה שאפשר לעשות איתה משהו.`},
+    {t:`{שתבחר|שתבחרי}: או אני או רון`,ok:0,why:`אולטימטום. הוא שם את האחר במצב שבו כל בחירה היא הפסד.`},
+    {t:`{שתבין|שתביני} מה עשית לי`,ok:0,why:`קשה מאוד לענות על בקשה כזאת, כי היא מחפשת אשמה ולא פתרון.`}]}
+  ],outro:`משפט ״אני״ מתאר רגש, מצב ובקשה, בלי להאשים. הוא לא מבטיח שהשיחה תהיה קלה, אבל הוא מגדיל את הסיכוי שישמעו אותך.`,next:'c2_talk'},
+
+ c2_talk:{type:'scene',place:'yard',where:`על הספסל, יום רביעי`,cast:['you','bff'],beats:[
+  ['n',`למחרת ישבתם על הספסל, כמו פעם.`],
+  F=>F.d3==='confront'&&['you',`סליחה על אתמול. זה יצא ממני לא טוב.`,'s'],
+  F=>F.d3==='confront'&&['bff',`גם אני צעקתי. {בוא|בואי} נתחיל מחדש.`,'f'],
+  ['bff',`אז... מעכשיו, מחמישי עד שבת אני תמיד אצל אבא. זה לא ישתנה.`,'w'],
+  ['bff',`ואני לא רוצה לוותר על רון. וגם לא {עליך|עלייך}.`,'s'],
+  ['t',`אז מה עכשיו?`,'t']
+ ],dec:'החברות מעכשיו',q:`מה {אתה מציע|את מציעה}?`,choices:[
+  {t:`״אז נזיז את המרתון ליום שלישי. מסורת חדשה.״`,set:{d4:'new'},tr:2,sk:['decide','repair'],repair:1,
+   cons:`הצעת להעביר את המרתון ליום שלישי, ו{גיא|ליה} {שמח|שמחה} מאוד.`,
+   fb:{why:`גמישות: לשמור על מה שחשוב (הזמן יחד) ולוותר על מה שפחות חשוב (היום בשבוע).`,gain:`פתרון מעשי ששומר על החברות בתוך המציאות החדשה.`,cost:`הרגשות שלך על כל מה שקרה עלולים להישאר בצד, מתחת לתוכנית.`,others:`ל{גיא|ליה} זה מראה שיש עוגן אחד שלא השתנה.`,alt:`אפשר להציע מסורת חדשה וגם לומר, במשפט אחד, שהיה קשה.`},next:'c2_later'},
+  {t:`״אני {יכול|יכולה} לבוא לפעמים לגבעה? גם לשחק עם רון?״`,set:{d4:'join'},tr:1,sk:['decide','pov'],
+   cons:`ביקשת להצטרף לפעמים לגבעה, והכרת את רון מקרוב.`,
+   fb:{why:`במקום להתחרות ברון, לנסות להכיר אותו.`,gain:`החברות יכולה לגדול במקום להתחלק.`,cost:`ייתכן {שתרגיש|שתרגישי} שם {אורח|אורחת}, ושהקנאה עוד תצוץ.`,others:`{גיא|ליה} אולי {ישמח|תשמח}, ואולי {ירצה|תרצה} שיהיה {לו מקום משלו|לה מקום משלה}. כדאי לבדוק.`,alt:`לשאול: ״זה בסדר מבחינתך, או שחשוב לך שזה יהיה רק שלך?״`},next:'c2_later'},
+  {t:`״אני {מבין|מבינה}. ובכל זאת חשוב לי {שתספר|שתספרי} לי כשמשהו משתנה, ולא שאגלה מסטורי.״`,set:{d4:'boundary'},tr:1,sk:['decide','comm'],
+   cons:`אמרת מה חשוב לך: לשמוע {ממנו|ממנה}, ולא מסטורי.`,
+   fb:{why:`להבין את האחר לא אומר לוותר על הצרכים שלך.`,gain:`גבול ברור ומכבד, שמגן על החברות בעתיד.`,cost:`בתקופה קשה לאחר, בקשה כזו יכולה להישמע לרגע כמו ביקורת.`,others:`{גיא|ליה} {לומד|לומדת} שחשוב לך לדעת, ושגם {לו|לה} מותר לשתף.`,alt:`אפשר להתחיל בהבנה ולסיים בבקשה, בדיוק כמו בבניית המשפט.`},next:'c2_later'},
+  {t:`״הכול טוב, באמת. לא צריך שום דבר.״`,set:{d4:'hide'},tr:0,sk:['decide'],
+   cons:`אמרת שהכול טוב, ושמרת את מה {שאתה מרגיש|שאת מרגישה} לעצמך.`,
+   fb:{why:`לא רצית להעמיס על {גיא|ליה} כש{קשה לו|קשה לה} כל כך.`,gain:`{גיא|ליה} לא {מרגיש|מרגישה} עוד לחץ.`,cost:`צורך שלא נאמר לא נעלם. הוא יכול לצאת אחר כך כעקיצה או כריחוק.`,others:`{גיא|ליה} אולי {מאמין|מאמינה} שבאמת הכול טוב, ולא {יודע|יודעת} שגם לך קשה.`,alt:`״אני כאן בשבילך. ומתי שיהיה לך כוח, גם לי יש מה להגיד.״`},next:'c2_later'}
+ ]},
+
+ c2_later:{type:'chat',group:'סטורי',av:'bff',sub:`{גיא|ליה}`,msgs:[
+  ['sys',`שבוע אחר כך, יום שישי · סטורי חדש מ{גיא|ליה}`],
+  ['bff',`טורניר שכונות! 🏆`,{img:`ניצחנו!!! 🏀🏆`,pic:'court'}],
+  ['sys',`רון הגיב 🏆🏆🏆`],
+  ['t',`שוב הצביטה הזאת. אני {שמח|שמחה} {בשבילו|בשבילה}. וגם... לא רק.`,'f']
+ ],dec:'הסטורי השני',q:`מה {אתה עושה|את עושה} עם הצביטה?`,choices:[
+  {t:`לכתוב ל{גיא|ליה}: ״ראיתי! אני {שמח|שמחה} בשבילך. וגם קצת {מקנא|מקנאה}, לא אשקר 😅״`,reply:`ראיתי! אני {שמח|שמחה} בשבילך. וגם קצת {מקנא|מקנאה}, לא אשקר 😅`,set:{d5:'both'},tr:2,sk:['decide','comm','emotions'],
+   cons:`כתבת ל{גיא|ליה} {שאתה גם שמח וגם מקנא|שאת גם שמחה וגם מקנאה}, ו{הוא ענה|היא ענתה} בחום.`,
+   fb:{why:`לא צריך לבחור בין שני רגשות. אפשר להגיד את שניהם.`,gain:`כנות שלא פוגעת. ו{גיא|ליה} {לומד|לומדת} שאפשר לדבר איתך על הכול.`,cost:`זה חשוף. לא כל אחד יודע איך להגיב לכנות כזאת.`,others:`הרבה פעמים, ״אני קצת {מקנא|מקנאה}״ דווקא מקרב, כי זה אומר ״{אתה חשוב|את חשובה} לי״.`,alt:`אפשר גם לשמור את זה לשיחה פנים מול פנים.`},next:'c2_route'},
+  {t:`לא להגיב, ולספר למישהו בבית איך זה מרגיש.`,set:{d5:'self'},tr:0,sk:['decide','emotions'],
+   cons:`שיתפת מישהו בבית ברגש, ולא הגבת לסטורי.`,
+   fb:{why:`לפעמים צריך קודם לעבד רגש, לבד או עם מישהו קרוב, לפני שמדברים עליו.`,gain:`הרגש קיבל מקום, בלי לסבך את החברות.`,cost:`{גיא|ליה} לא {יודע|יודעת} שזה מעסיק אותך. אם זה יחזור, אולי כדאי לדבר.`,others:`ל{גיא|ליה} השקט שלך נראה רגיל לגמרי.`,alt:`אפשר גם לכתוב ביומן, או להגיב בפשטות ולשמור את השיחה לפנים מול פנים.`},next:'c2_route'},
+  {t:`להגיב 🏀🔥 ולהמשיך הלאה.`,reply:`🏀🔥`,set:{d5:'move'},tr:1,sk:['decide'],
+   cons:`הגבת 🏀🔥 והמשכת הלאה.`,
+   fb:{why:`החלטה לא לתת לקנאה לנהל אותך.`,gain:`פרגון פשוט, והוא גם אמיתי.`,cost:`אם הצביטה חוזרת שוב ושוב, כדאי לא רק לדלג עליה.`,others:`{גיא|ליה} {מקבל|מקבלת} פרגון {ומרגיש שאתה בצד שלו|ומרגישה שאת בצד שלה}.`,alt:`לבדוק עם עצמך: זו צביטה קטנה שעוברת, או משהו שכדאי לדבר עליו?`},next:'c2_route'}
+ ]},
+ c2_route:{type:'route',to:F=>({new:'c2_e_new',join:'c2_e_join',boundary:'c2_e_boundary',hide:'c2_e_hide'})[F.d4]},
+
+ c2_e_new:{type:'end',end:'new',place:'home',where:`בבית, יום שלישי, 17:00`,cast:['you','bff'],beats:[
+  ['n',`יום שלישי, 17:00. פופקורן. שלושה סרטים.`],
+  ['bff',`{אתה יודע|את יודעת} מה הכי שימח אותי? {שזכרת|שזכרת} שאני {שונא|שונאת} את הסרט עם הכלב.`,'l'],
+  F=>F.d3==='confront'&&['t',`עדיין לא נעים לי מהצעקות ליד השער. אבל דיברנו על זה, ומשהו בינינו נהיה חזק יותר.`,'t'],
+  F=>END5_2(F),F=>ENDF2(F)]},
+ c2_e_join:{type:'end',end:'join',place:'court',where:`במגרש בגבעה, יום שישי`,cast:['you','bff','ron'],beats:[
+  ['n',`יום שישי בגבעה. מגרש קטן, סל עם רשת קרועה.`],
+  ['ron',`{אתה יותר טוב|את יותר טובה} ממה שחשבתי!`,'l'],
+  ['t',`רון בכלל לא מתחרה בי. הוא פשוט עוד מישהו ש{גיא|ליה} {צריך|צריכה} עכשיו.`,'h'],
+  ['n',`ובכל זאת, כשהם צחקו על בדיחה מהשבוע שעבר, הצביטה חזרה. קטנה יותר.`],
+  F=>END5_2(F),F=>ENDF2(F)]},
+ c2_e_boundary:{type:'end',end:'boundary',place:'yard',where:`בחצר, שבועיים אחר כך`,cast:['you','bff'],beats:[
+  ['n',`שבועיים אחר כך.`],
+  ['bff',`אגב, בשבוע הבא אני גם בראשון אצל אבא. אמרתי לך ישר, כמו שביקשת.`,'h'],
+  ['t',`זה עדיין מבאס. אבל זה מבאס פחות כשיודעים.`,'n'],
+  ['bff',`ותודה שאמרת את זה אז. בזכות זה גם אני הרגשתי שמותר לי להגיד דברים.`,'f'],
+  F=>END5_2(F),F=>ENDF2(F)]},
+ c2_e_hide:{type:'end',end:'hide',place:'class',where:`בכיתה, חודש אחר כך`,cast:['you','bff'],beats:[
+  ['n',`חודש אחר כך.`],
+  ['n',`הכול נראה בסדר. אתם מדברים בהפסקות וצוחקים. אבל ימי חמישי פשוט נעלמו, ואף אחד לא הציע משהו במקומם.`],
+  ['t',`אמרתי ״הכול טוב״. אז למה זה לא טוב?`,'s'],
+  ['bff',`{אתה קצת רחוק|את קצת רחוקה} לאחרונה. קרה משהו?`,'w'],
+  ['t',`אולי זה הרגע להגיד את מה שלא אמרתי אז.`,'t'],
+  F=>END5_2(F),F=>ENDF2(F)]}
+ }
+};
+function END5_2(F){return ({both:['n',`התשובה {שלו|שלה} לסטורי עוד שמורה אצלך: ״גם אני {מתגעגע|מתגעגעת} לפעם. אבל יש לי אותך גם עכשיו.״`],self:['n',`מה ששיתפת בבית עזר. הצביטה עוד מגיעה לפעמים, אבל היא כבר לא מנהלת אותך.`],move:['n',`ה־🏀🔥 שלך קיבל לב בחזרה. דבר קטן, ובכל זאת.`]})[F.d5]||null}
+function ENDF2(F){const t=F.trust;
+ if(t>=4)return['bff',`פעם חשבתי שאם משהו משתנה, הכול נהרס. {הוכחת|הוכחת} לי שלא.`,'h'];
+ if(t>=1)return['bff',`אנחנו עוד לומדים את הגרסה החדשה שלנו. אבל אנחנו פה.`,'f'];
+ return['bff',`אני מקווה שנחזור להיות טובים כמו פעם. אולי לא כמו פעם, אבל טובים.`,'s'];}
+const TAKE2={
+ new:{insight:`חברות טובה לא תלויה בטקס קבוע. כשהחיים משתנים, אפשר לשמור על הלב של המסורת ולשנות את הצורה שלה.`,lesson:`לפני שמחליטים ש״החליפו אותנו״, כדאי לבדוק מה השתנה אצל האחר. לפעמים השינוי בכלל לא קשור אלינו.`,say:`אולי זה כבר לא יכול להיות כמו פעם. {בוא|בואי} נמציא משהו חדש שיהיה רק שלנו.`,q:`יש בחיים שלך מסורת או הרגל עם מישהו שהשתנו? איך הסתגלתם?`},
+ join:{insight:`חברות היא לא עוגה שנגמרת כשמתחלקים בה. אפשר לאהוב כמה חברים, ולכל אחד יש מקום אחר.`,lesson:`כשמקנאים במישהו, לפעמים הדרך הכי טובה היא להכיר אותו מקרוב. הרבה פעמים מגלים אדם במקום יריב.`,say:`אני רוצה להכיר את החברים החדשים שלך, בלי להיכנס לך למקום שלך.`,q:`הכרת פעם מישהו שקינאת בו, ואחר כך הוא התגלה כשונה ממה שדמיינת?`},
+ boundary:{insight:`אפשר להבין מישהו לגמרי, ובכל זאת לבקש ממנו משהו. הבנה לא מחייבת לוותר על הצרכים שלך.`,lesson:`גבול טוב נשמע כמו בקשה ולא כמו עונש: מה חשוב לי, ומה יעזור לי.`,say:`אני {מבין|מבינה} למה זה קרה. ובכל זאת, חשוב לי ש...`,q:`מה דבר אחד שחשוב לך שחברים יעשו, ועוד לא אמרת להם?`},
+ hide:{insight:`רגש שלא נאמר לא נעלם. הוא מחכה, ולפעמים יוצא כריחוק שאף אחד לא מבין מאיפה הגיע.`,lesson:`אפשר לתמוך במישהו בזמן קשה ועדיין לתת מקום גם לעצמך. לא חייבים לבחור בין השניים.`,say:`היה לי קשה כשימי חמישי נעלמו. רציתי להגיד את זה כבר מזמן.`,q:`מתי בחרת לשתוק כדי לא להכביד על מישהו? מה זה עשה לך?`}
+};
+const EXTRA2=F=>F.d3==='confront'?`מה שנאמר בכעס היה אמיתי, אבל לא כל האמת. מתחת לכעס היו עלבון, פחד וקנאה. כשמזהים אותם, אפשר לדבר עליהם במקום להתפרץ.`:F.d2==='gossip'?`לדבר על מישהו במקום לדבר איתו נותן הקלה לרגע, אבל משאיר את הבעיה במקומה.`:(F.d1==='sarc'||F.d2==='cold')?`רגש הוא אמיתי, אבל הפרשנות שגרמה לו (״החליפו אותי״) לא בהכרח נכונה.`:`לפעמים מה שנראה כמו ״הוא התרחק ממני״ הוא בעצם ״קורה לו משהו שעוד אין לו מילים בשבילו״.`;
+
+const CHAPTERS=[
+ {id:1,title:'הקבוצה הסודית',topics:'לחץ חברתי · שייכות · אומץ · חרם',c:'#ff6b4a',ic:'chat',data:CH1,take:TAKE1,extra:EXTRA1},
+ {id:2,title:'החבר שהשתנה',topics:'קנאה · חברות · פרשנות · תקשורת',c:'#3fb8c9',ic:'two',data:CH2,take:TAKE2,extra:EXTRA2},
+ {id:3,title:'הסוד שלא הייתי אמור לדעת',topics:'אמון · אחריות · פרטיות · בקשת עזרה',c:'#a98bd6',ic:'key'},
+ {id:4,title:'השמועה שהתפשטה',topics:'שמועות · לקיחת אחריות · תיקון טעויות',c:'#ffb347',ic:'wave'},
+ {id:5,title:'המקום הראשון',topics:'קנאה · תחרות · אכזבה · רגשות מנוגדים',c:'#ffd166',ic:'star'},
+ {id:6,title:'רק בצחוק',topics:'הומור מול פגיעה · כוונה מול השפעה',c:'#ff8fb1',ic:'mask'},
+ {id:7,title:'כולם נגדי',topics:'ויסות רגשי · תקשורת · פתרון קונפליקטים',c:'#6c8cff',ic:'storm'},
+ {id:8,title:'חבר אמיתי?',topics:'גבולות · ביטחון עצמי · מניפולציה',c:'#4cc29a',ic:'shield'},
+ {id:9,title:'ההודעה שלא נענתה',topics:'מחשבות אוטומטיות · עובדה מול פרשנות',c:'#8ecdf5',ic:'clock'},
+ {id:10,title:'הזדמנות שנייה',topics:'סליחה · אמון · צמיחה · גבולות',c:'#ff7f50',ic:'loop'}
+];
+
+const BADGES=[
+ {id:'first',t:'צעד ראשון',d:'סיימת פרק ראשון',c:'#ff6b4a',g:'star'},
+ {id:'pov',t:'בנעליים של אחר',d:'עברת לנקודת המבט של דמות אחרת',c:'#7b5cff',g:'eye'},
+ {id:'detect',t:'{בלש|בלשית} רגשות',d:'חיפשת רמזים לרגשות של מישהו אחר',c:'#3fb8c9',g:'lens'},
+ {id:'facts',t:'עובדה או פרשנות?',d:'הפרדת בין עובדות, פרשנויות והשערות',c:'#ffd166',g:'scale'},
+ {id:'imsg',t:'שפת ״אני״',d:'בנית משפט שמתאר רגש בלי להאשים',c:'#4cc9f0',g:'chat'},
+ {id:'match',t:'מאחורי הקלעים',d:'חיברת בין מחשבות, רגשות ומעשים',c:'#ff8fb1',g:'link'},
+ {id:'time',t:'{נוסע|נוסעת} בזמן',d:'חזרת לנקודת החלטה ובחרת אחרת',c:'#8ecdf5',g:'clock'},
+ {id:'ask',t:'קודם שואלים',d:'שאלת לפני שהסקת מסקנה',c:'#4cc29a',g:'q'},
+ {id:'repair',t:'תיקון',d:'בחרת לתקן אחרי רגע קשה',c:'#ffb347',g:'heal'},
+ {id:'two',t:'עוד דרך',d:'גילית שני סופים שונים באותו פרק',c:'#a98bd6',g:'fork'},
+ {id:'all',t:'כל הדרכים',d:'גילית את כל הסופים של פרק',c:'#ff7f50',g:'map'}
+];
+const SKILLS=[
+ {id:'decide',t:'קבלת החלטות'},{id:'empathy',t:'אמפתיה'},{id:'emotions',t:'זיהוי רגשות'},
+ {id:'facts',t:'עובדה מול פרשנות'},{id:'pov',t:'נקודות מבט'},{id:'comm',t:'תקשורת'},{id:'repair',t:'תיקון טעויות'}
+];
+</script>
+
+<script>
+{
+const KEY='bnaalayim_v1',CODE='מורה6';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function fresh(){return{v:1,g:null,ch:{},badges:{},skills:{},mute:false,unlock:false,cur:null}}
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.v===1)S=Object.assign(fresh(),v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const T=s=>String(s).replace(/\{([^{}|]*)\|([^{}]*)\}/g,(m,a,b)=>S.g==='f'?b:a);
+const TX=s=>esc(T(s));
+
+/* ===== sound ===== */
+let AC=null;
+function snd(k){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const seq={click:[[520,.05]],pick:[[440,.06],[660,.08]],msg:[[880,.05]],badge:[[523,.09],[659,.09],[784,.09],[1046,.16]],end:[[392,.12],[523,.12],[659,.2]]}[k]||[];
+ let t=AC.currentTime;for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9}}catch(e){}}
+const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+function paintMute(){document.querySelectorAll('.muteBtn').forEach(b=>{b.innerHTML=S.mute?ICON_OFF:ICON_ON;b.setAttribute('aria-label',S.mute?'הפעלת צלילים':'השתקת צלילים')})}
+document.querySelectorAll('.muteBtn').forEach(b=>b.onclick=()=>{S.mute=!S.mute;save();paintMute();snd('click')});
+
+/* ===== art ===== */
+function look(id){const l=LOOKS[id];return l.m?l[S.g||'m']:l}
+function av(id,e){const c=look(id),sk=c.skin,h=c.hair,dk='#2a1d17';e=e||'n';
+ let back='',front='';
+ if(c.st==='long')back=`<path d="M23 46Q22 16 50 16Q78 16 77 46L80 80Q66 72 50 74Q34 72 20 80Z" fill="${h}"/>`;
+ if(c.st==='pony')back=`<ellipse cx="79" cy="36" rx="8" ry="15" fill="${h}" transform="rotate(20 79 36)"/>`;
+ if(c.st==='bun')back=`<circle cx="50" cy="15" r="10" fill="${h}"/>`;
+ front={short:`<path d="M25 42Q25 15 50 15Q76 15 75 42Q68 27 50 29Q34 27 25 42Z" fill="${h}"/>`,
+  buzz:`<path d="M27 37Q29 18 50 18Q71 18 73 37Q62 28 50 28Q38 28 27 37Z" fill="${h}"/>`,
+  curly:[[30,29],[40,21],[51,18],[62,21],[71,29],[26,39],[74,39]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${h}"/>`).join(''),
+  long:`<path d="M25 44Q25 15 50 15Q75 15 75 44Q70 26 55 26Q40 30 25 44Z" fill="${h}"/>`,
+  pony:`<path d="M25 42Q25 15 50 15Q75 15 75 42Q66 25 50 27Q34 25 25 42Z" fill="${h}"/>`,
+  bun:`<path d="M26 40Q27 18 50 18Q73 18 74 40Q64 27 50 28Q36 27 26 40Z" fill="${h}"/>`}[c.st];
+ const ey={n:`<circle cx="41" cy="47" r="3" fill="${dk}"/><circle cx="59" cy="47" r="3" fill="${dk}"/>`,
+  h:`<path d="M37 48Q41 43 45 48M55 48Q59 43 63 48" stroke="${dk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  o:`<circle cx="41" cy="47" r="4" fill="${dk}"/><circle cx="59" cy="47" r="4" fill="${dk}"/>`,
+  t:`<circle cx="43" cy="46" r="3" fill="${dk}"/><circle cx="61" cy="46" r="3" fill="${dk}"/>`,
+  s:`<circle cx="41" cy="48" r="2.8" fill="${dk}"/><circle cx="59" cy="48" r="2.8" fill="${dk}"/>`};
+ ey.l=ey.h;ey.w=ey.s;ey.a=ey.n;ey.f=ey.h;
+ const br={n:'M36 39L45 38M55 38L64 39',s:'M36 40L45 36M55 36L64 40',a:'M36 36L45 40M55 40L64 36',t:'M36 39L45 39M55 35L64 37',o:'M36 36Q40 33 45 35M55 35Q60 33 64 36',h:'M36 39Q40 36 45 38M55 38Q60 36 64 39'};
+ br.w=br.s;br.f=br.s;br.l=br.h;
+ const mo={n:`<path d="M44 59Q50 61 56 59" stroke="${dk}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  h:`<path d="M42 57Q50 65 58 57" stroke="${dk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  l:`<path d="M41 56Q50 70 59 56Z" fill="#7a2e2e"/><path d="M44 58Q50 60 56 58" stroke="#fff" stroke-width="2"/>`,
+  s:`<path d="M43 62Q50 56 57 62" stroke="${dk}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  w:`<path d="M43 60Q46.5 57 50 60Q53.5 63 57 60" stroke="${dk}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+  a:`<path d="M43 61L57 61" stroke="${dk}" stroke-width="2.6" stroke-linecap="round"/>`,
+  t:`<path d="M46 60Q51 60 55 58" stroke="${dk}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+  o:`<ellipse cx="50" cy="60" rx="3.2" ry="4.2" fill="${dk}"/>`,
+  f:`<path d="M43 58Q50 62 57 58" stroke="${dk}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`};
+ const blush=(e==='h'||e==='l'||e==='f')?`<ellipse cx="35" cy="54" rx="4.5" ry="2.6" fill="#ff8a7a" opacity=".45"/><ellipse cx="65" cy="54" rx="4.5" ry="2.6" fill="#ff8a7a" opacity=".45"/>`:'';
+ const tear=e==='s'?`<path d="M62 51Q63.5 55 62 56.5Q60.5 55 62 51Z" fill="#7cc6ff"/>`:'';
+ const glasses=c.adult&&c.st==='bun'?`<g fill="none" stroke="#333" stroke-width="1.6"><circle cx="41" cy="47" r="6.5"/><circle cx="59" cy="47" r="6.5"/><path d="M47.5 47h5"/></g>`:'';
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<path d="M12 100Q13 75 50 73Q87 75 88 100Z" fill="${c.shirt}"/><path d="M40 73Q50 82 60 73" fill="none" stroke="#0002" stroke-width="3"/><rect x="43" y="62" width="14" height="13" rx="5" fill="${sk}"/><circle cx="26" cy="48" r="5" fill="${sk}"/><circle cx="74" cy="48" r="5" fill="${sk}"/><ellipse cx="50" cy="45" rx="24" ry="26" fill="${sk}"/>${front}${blush}${ey[e]||ey.n}${glasses}<path d="${br[e]||br.n}" stroke="${h==='#b9b2a6'?'#7a746a':dk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${mo[e]||mo.n}${tear}</svg>`}
+
+const PLACES={
+ home:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#26315a"/><rect x="250" y="26" width="110" height="80" rx="6" fill="#121a3a" stroke="#f3d9a6" stroke-width="5"/><circle cx="330" cy="52" r="13" fill="#fff1c1"/><path d="M305 26v80M250 66h110" stroke="#f3d9a6" stroke-width="4"/><circle cx="270" cy="40" r="1.6" fill="#fff"/><circle cx="290" cy="88" r="1.4" fill="#fff"/><circle cx="350" cy="92" r="1.4" fill="#fff"/><rect x="0" y="150" width="400" height="50" fill="#3c2f4f"/><rect x="24" y="112" width="130" height="12" rx="3" fill="#a0704a"/><rect x="34" y="124" width="10" height="40" fill="#7a5236"/><rect x="134" y="124" width="10" height="40" fill="#7a5236"/><circle cx="60" cy="70" r="40" fill="#ffd166" opacity=".14"/><path d="M50 112l10-40h10l10 40z" fill="#ffd166" opacity=".8"/></svg>`,
+ yard:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#9fdcf5"/><circle cx="340" cy="40" r="22" fill="#ffe27a"/><path d="M0 120Q100 96 200 116T400 108V200H0z" fill="#7fcf8a"/><rect x="0" y="150" width="400" height="50" fill="#e7c98f"/><rect x="20" y="70" width="120" height="70" fill="#f4a261"/><rect x="34" y="84" width="22" height="22" fill="#fff6"/><rect x="70" y="84" width="22" height="22" fill="#fff6"/><rect x="106" y="84" width="22" height="22" fill="#fff6"/><path d="M290 150V96" stroke="#7a5236" stroke-width="10"/><circle cx="290" cy="80" r="30" fill="#4fae6a"/><circle cx="270" cy="92" r="18" fill="#5fc07a"/></svg>`,
+ court:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#ffb88a"/><circle cx="70" cy="46" r="24" fill="#ffe08a"/><rect x="0" y="60" width="120" height="90" fill="#c9b8a6"/><rect x="14" y="74" width="18" height="18" fill="#fff8"/><rect x="46" y="74" width="18" height="18" fill="#fff8"/><rect x="78" y="74" width="18" height="18" fill="#fff8"/><rect x="0" y="140" width="400" height="60" fill="#d9773a"/><path d="M0 158h400M200 140v60" stroke="#fff" stroke-width="3"/><rect x="330" y="40" width="8" height="110" fill="#555"/><rect x="300" y="44" width="50" height="34" fill="#fff" stroke="#555" stroke-width="3"/><ellipse cx="318" cy="86" rx="14" ry="4" fill="none" stroke="#e4572e" stroke-width="3"/><path d="M306 88l4 14M318 90v14M330 88l-4 14" stroke="#fff" stroke-width="1.5"/></svg>`,
+ class:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#f3e3c3"/><rect x="40" y="24" width="220" height="90" rx="6" fill="#2f5d4f" stroke="#a0704a" stroke-width="6"/><path d="M60 50h80M60 70h120M60 90h60" stroke="#ffffffaa" stroke-width="3" stroke-linecap="round"/><rect x="290" y="30" width="80" height="60" fill="#bfe6f7" stroke="#fff" stroke-width="5"/><rect x="0" y="150" width="400" height="50" fill="#c79a6b"/><rect x="0" y="146" width="400" height="6" fill="#a0704a"/></svg>`
+};
+const GLYPH={
+ chat:'<path d="M5 6h14v9H10l-4 3v-3H5z"/>',two:'<circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 19c1-4 11-4 12 0M14 15c3-1 6 0 7 4"/>',
+ key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',wave:'<path d="M3 12c3-4 5 4 8 0s5 4 8 0M3 17c3-4 5 4 8 0s5 4 8 0"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',mask:'<circle cx="12" cy="12" r="8"/><path d="M8 14q4 4 8 0M9 9h.01M15 9h.01"/>',
+ storm:'<path d="M6 14a4 4 0 0 1 1-8 5 5 0 0 1 9 1 3.5 3.5 0 0 1 1 7z"/><path d="M12 14l-2 4h3l-2 4"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+ clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',loop:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',lens:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+ scale:'<path d="M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z"/>',link:'<path d="M10 14a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1M14 10a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1"/>',
+ q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',heal:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M12 9v6M9 12h6"/>',
+ fork:'<path d="M12 21v-7M12 14L6 6M12 14l6-8M6 6V3M18 6V3"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M5 12l5 5 9-10"/>'};
+const gl=(k,col)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${col||'#fff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[k]}</svg>`;
+const badgeArt=b=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l7 5 9-1 3 8 8 4-1 9 5 7-5 7 1 9-8 4-3 8-9-1-7 5-7-5-9 1-3-8-8-4 1-9-5-7 5-7-1-9 8-4 3-8 9 1z" fill="${b.c}"/><circle cx="32" cy="32" r="18" fill="#0003"/><g transform="translate(20 20)">${gl(b.g).replace('viewBox="0 0 24 24"','viewBox="0 0 24 24" width="24" height="24"')}</g></svg>`;
+
+/* ===== screens ===== */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function modal(html){$('#modalBody').innerHTML=html;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+let toastT;
+function toast(b){const el=$('#toast');el.innerHTML=`${badgeArt(b)}<div><small>תג חדש!</small><b>${TX(b.t)}</b><div style="font-size:14px">${TX(b.d)}</div></div>`;el.classList.add('on');snd('badge');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3400)}
+function badge(id){if(S.badges[id])return;S.badges[id]=1;save();const b=BADGES.find(x=>x.id===id);if(b)setTimeout(()=>toast(b),300)}
+function skill(...ks){ks.forEach(k=>S.skills[k]=(S.skills[k]||0)+1);save()}
+
+/* intro */
+$('#heroArt').innerHTML=(()=>{const ppl=[['friend','w',70],['daniel','l',150],['you','t',230],['maya','f',310],['yoav','h',390]];
+ return `<svg viewBox="0 0 460 290"><defs><radialGradient id="gl" cx=".5" cy=".4"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs><circle cx="230" cy="130" r="150" fill="url(#gl)"/>${ppl.map(([id,e,x],i)=>`<g transform="translate(${x-60} ${i===2?40:70}) scale(${i===2?1.25:1})">${av(id,e).replace('<svg ','<svg width="100" height="100" ')}</g>`).join('')}<g transform="translate(150 225)"><path d="M10 40Q8 22 30 20L70 18Q92 18 100 34L150 38Q170 40 168 52L10 54Z" fill="#ff6b4a"/><path d="M8 52h162v10H8z" fill="#fff"/><path d="M40 22l10 18M56 21l10 18M72 20l10 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><path d="M300 40q10-18 26-8M116 46q-14-14-26-2" stroke="#fff6" stroke-width="3" fill="none" stroke-dasharray="4 6"/></svg>`})();
+$('#startBtn').onclick=()=>{snd('click');S.g?openMap():openSetup()};
+function openSetup(){document.querySelectorAll('#setup .pick button').forEach(b=>{const o=S.g;S.g=b.dataset.g;b.querySelector('.pa').innerHTML=av('you','h');S.g=o});show('setup')}
+document.querySelectorAll('#setup .pick button').forEach(b=>b.onclick=()=>{S.g=b.dataset.g;save();snd('pick');openMap()});
+
+/* ===== map ===== */
+const chState=id=>S.ch[id]||(S.ch[id]={done:0,ends:[]});
+const unlocked=id=>id===1||S.unlock||!!(S.ch[id-1]&&S.ch[id-1].done);
+function openMap(){paintMute();
+ const done=CHAPTERS.filter(c=>S.ch[c.id]&&S.ch[c.id].done).length;
+ $('#meAv').innerHTML=av('you','h');
+ $('#progTxt').textContent=`${done} מתוך 10 תחנות`;
+ $('#progBar').style.width=done*10+'%';
+ $('#progSub').textContent=`${Object.keys(S.badges).length} תגים · ${CHAPTERS.reduce((a,c)=>a+((S.ch[c.id]&&S.ch[c.id].ends.length)||0),0)} סופים שגילית`;
+ const cur=S.cur&&CHAPTERS.find(c=>c.id===S.cur.ch);
+ $('#resume').innerHTML=cur?`<div class="prog" style="grid-template-columns:minmax(0,1fr) auto"><div><b>יש פרק באמצע</b><br><small>${esc(cur.title)}</small></div><button class="btn sun" id="resBtn">להמשיך מאיפה שעצרתי</button></div>`:'';
+ if(cur)$('#resBtn').onclick=()=>{snd('click');resume()};
+ let nextSet=false;
+ $('#trail').innerHTML=CHAPTERS.map((c,i)=>{const st=S.ch[c.id]||{done:0,ends:[]},un=unlocked(c.id),total=c.data?Object.keys(c.data.endings).length:0;
+  let cls=un?'':'lock';if(un&&!st.done&&!nextSet){cls+=' next';nextSet=true}
+  const sub=!un?'נעול: סיימו את התחנה הקודמת':!c.data?'הפרק בדרך, ייפתח בשלב הבא':st.done?`גילית ${st.ends.length} מתוך ${total} סופים`:'מוכן לשחק';
+  return `<div class="st ${cls}" style="--c:${c.c};animation-delay:${i*60}ms"><div class="pin">${gl(un?c.ic:'lock')}</div><button class="card" data-id="${c.id}"><div class="s">תחנה ${c.id}</div><h4>${esc(c.title)}</h4><div class="s">${esc(c.topics)}</div><div class="s">${sub}</div>${st.done?'<span class="done-tag">הושלם</span>':''}</button></div>`}).join('');
+ document.querySelectorAll('#trail .card').forEach(b=>b.onclick=()=>pickCh(+b.dataset.id));
+ show('map')}
+function pickCh(id){snd('click');const c=CHAPTERS.find(x=>x.id===id);
+ if(!unlocked(id))return modal(`<h3>התחנה עוד נעולה</h3><p>כדי לפתוח את ״${esc(c.title)}״ צריך לסיים קודם את התחנה הקודמת.</p><div class="row"><button class="btn" onclick="document.getElementById('modal').classList.remove('on')">הבנתי</button></div>`);
+ if(!c.data)return modal(`<h3>${esc(c.title)}</h3><p>הסיפור הזה עדיין נכתב, והוא יתווסף בשלב הבא של המשחק. בינתיים אפשר לחזור לפרקים שכבר פתוחים ולגלות בהם סופים אחרים.</p><div class="row"><button class="btn" onclick="document.getElementById('modal').classList.remove('on')">חזרה למפה</button></div>`);
+ if(S.cur&&S.cur.ch===id)return modal(`<h3>${esc(c.title)}</h3><p>הפרק הזה באמצע. להמשיך או להתחיל מההתחלה?</p><div class="row"><button class="btn" id="mR">להמשיך</button><button class="btn alt" id="mN">להתחיל מחדש</button></div>`),$('#mR').onclick=()=>{closeModal();resume()},$('#mN').onclick=()=>{closeModal();startCh(id)};
+ startCh(id)}
+$('#journeyBtn').onclick=()=>{snd('click');openJourney()};
+$('#swapG').onclick=()=>{snd('click');openSetup()};
+$('#resetBtn').onclick=()=>modal(`<h3>להתחיל הכול מחדש?</h3><p>כל ההתקדמות, התגים והסופים שגילית יימחקו מהמכשיר הזה. אי אפשר לבטל את זה.</p><div class="row"><button class="btn" id="mYes">כן, למחוק ולהתחיל מחדש</button><button class="btn alt" id="mNo">ביטול</button></div>`)||($('#mYes').onclick=()=>{S=fresh();save();closeModal();show('intro')},$('#mNo').onclick=closeModal);
+$('#teachBtn').onclick=()=>{modal(`<h3>כניסת מורה</h3><p>הקלד/י את קוד המורה כדי לפתוח את כל התחנות במכשיר הזה (למשל, כדי לשלוח את הכיתה ישר לפרק מסוים).</p><form id="tf"><input id="tc" autocomplete="off" aria-label="קוד מורה"><div class="row"><button class="btn" type="submit">פתיחה</button><button class="btn alt" type="button" id="tx">ביטול</button></div><p id="tm" style="color:#a2401f"></p></form>${S.unlock?'<p><button class="btn alt" id="tl" type="button">לנעול שוב את התחנות</button></p>':''}`);
+ $('#tx').onclick=closeModal;if($('#tl'))$('#tl').onclick=()=>{S.unlock=false;save();closeModal();openMap()};
+ $('#tf').onsubmit=e=>{e.preventDefault();if($('#tc').value.trim()===CODE){S.unlock=true;save();closeModal();snd('badge');openMap()}else $('#tm').textContent='הקוד לא נכון. נסו שוב.'}};
+[$('#toMap'),$('#toMap2'),$('#toMap3')].forEach(b=>b.onclick=()=>{snd('click');RUN++;openMap()});
+
+/* ===== play engine ===== */
+let P=null,RUN=0,PHONE=null;
+const CHD=()=>CHAPTERS.find(c=>c.id===P.ch);
+const N=id=>CHD().data.nodes[id];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function startCh(id){P={ch:id,F:{trust:0},log:[],dec:[],node:null,tm:false,povSeen:false};PHONE=null;$('#playTitle').textContent=`תחנה ${id} · ${CHAPTERS.find(c=>c.id===id).title}`;show('play');paintMute();go(CHAPTERS.find(c=>c.id===id).data.start)}
+function resume(){P=clone(S.cur);PHONE=null;const c=CHD();$('#playTitle').textContent=`תחנה ${c.id} · ${c.title}`;show('play');paintMute();go(P.node,true)}
+function beat(x){return typeof x==='function'?x(P.F):x}
+function go(id,resumed){RUN++;const n=N(id);if(!n){openMap();return}
+ if(n.type==='route')return go(n.to(P.F));
+ P.node=id;S.cur=clone(P);save();
+ const st=$('#stage');
+ if(n.type==='chat'&&n.cont&&PHONE&&PHONE.group===n.group&&!resumed){st.querySelector('.ctl')&&st.querySelector('.ctl').remove();return chat(n,true)}
+ st.innerHTML='';PHONE=null;window.scrollTo({top:0,behavior:'smooth'});
+ ({scene:scene,end:scene,chat:chat,sort:sortN,detect:detect,match:match,build:build})[n.type](n)}
+
+/* scene */
+function castHTML(cast){return `<div class="cast">${cast.map(w=>`<div class="c" data-w="${w}"><span>${TX(NAMES[w])}</span>${av(w,'n')}</div>`).join('')}</div>`}
+function setFace(w,e){const c=document.querySelector(`.cast .c[data-w="${w}"]`);document.querySelectorAll('.cast .c').forEach(x=>x.classList.toggle('on',x===c));if(c&&e)c.querySelector('svg').outerHTML=av(w,e)}
+function beatHTML(b){const[w,t,e]=b;
+ if(w==='n')return `<div class="b n">${TX(t)}</div>`;
+ if(w==='ev')return `<div class="b ev">${TX(t)}</div>`;
+ if(w==='t')return `<div class="b th"><small>${S.g==='f'?'המחשבות שלך':'המחשבות שלך'}</small>${TX(t)}</div>`;
+ if(w==='pt')return `<div class="b th"><small>${TX(b[3])}</small>${TX(t)}</div>`;
+ return `<div class="b say ${w==='you'?'me':'other'}"><div class="m">${av(w,e||'n')}</div><div class="tx"><small>${TX(NAMES[w])}</small>${TX(t)}</div></div>`}
+function scene(n,pov){const st=$('#stage'),r=RUN;
+ const cast=pov?[pov.who]:n.cast;
+ st.innerHTML=`<div class="scn"${pov?' style="filter:hue-rotate(200deg) saturate(.9)"':''}><div class="bgart">${PLACES[(pov&&pov.place)||n.place]||PLACES.home}</div><div class="place">${pov?`נקודת מבט: ${TX(NAMES[pov.who])}`:TX(n.where||'')}</div>${castHTML(cast)}</div>${n.type==='end'&&!pov?`<p class="q" style="margin-top:14px">סוף: ${TX(CHD().data.endings[n.end])}</p>`:''}${pov?`<p class="q" style="margin-top:14px">${TX(pov.title)}</p>`:''}<div class="beats" id="beats"></div><div class="ctl" id="ctl"></div>`;
+ const list=(pov?pov.beats:n.beats).map(beat).filter(Boolean);let i=0;
+ const step=()=>{if(r!==RUN)return;const b=list[i++];
+  if(b){let bb=b;if(pov&&b[0]==='t')bb=['pt',b[1],b[2],`המחשבות של ${NAMES[pov.who]}`];
+   $('#beats').insertAdjacentHTML('beforeend',beatHTML(bb));snd('msg');
+   const who=b[0]==='t'?(pov?pov.who:'you'):(b[3]||b[0]);const face=b[0]==='t'||b[0]==='n'||b[0]==='ev'?(b[4]||b[2]):b[2];
+   if(cast.includes(who))setFace(who,face);
+   const last=$('#beats').lastElementChild;last.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  if(i<list.length){$('#ctl').innerHTML=`<button class="btn tapnext" id="nx">המשך</button>`;$('#nx').onclick=()=>{snd('click');step()};$('#nx').focus({preventScroll:true})}
+  else after()};
+ const after=()=>{if(pov){$('#ctl').innerHTML=`<button class="btn sun tapnext" id="bk">לחזור לנעליים שלי</button>`;$('#bk').onclick=()=>{snd('click');RUN++;scene(n)};return}
+  if(n.type==='end')return endDone(n);
+  if(n.choices)return choices(n,$('#ctl'));
+  $('#ctl').innerHTML=`<button class="btn tapnext" id="nx">המשך</button>`;$('#nx').onclick=()=>{snd('click');go(n.next)}};
+ if(pov){P.povSeen=true;badge('pov');skill('pov','empathy')}
+ step()}
+
+/* choices + feedback */
+function choices(n,ctl){
+ ctl.innerHTML=`${n.pov?`<button class="povbtn" id="pv">${gl('eye')}<span>${TX(n.pov.btn)}</span></button>`:''}<p class="q">${TX(n.q||'מה עושים?')}</p>${n.choices.map((c,i)=>`<button class="choice" data-i="${i}" style="animation-delay:${i*80}ms">${TX(c.t)}</button>`).join('')}`;
+ if(n.pov)$('#pv').onclick=()=>{snd('pick');RUN++;scene(n,n.pov)};
+ ctl.querySelectorAll('.choice').forEach(b=>b.onclick=()=>pick(n,n.choices[+b.dataset.i]));
+ setTimeout(()=>ctl.scrollIntoView({block:'nearest',behavior:'smooth'}),200)}
+function pick(n,c){snd('pick');
+ if(n.dec)P.dec.push({node:P.node,title:n.dec,choice:c.t,F:clone(P.F),log:clone(P.log)});
+ Object.assign(P.F,c.set||{});P.F.trust+=(c.tr||0);P.log.push(c.cons);
+ if(c.sk)skill(...c.sk);
+ if(c.repair&&(P.F.hurt||c.set.d3==='own'))badge('repair');
+ if(c.ask||(c.set&&c.set.d1==='ask'))badge('ask');
+ if(P.tm)badge('time');
+ const fbRun=()=>{const st=$('#stage');const ctl=st.querySelector('.ctl');ctl.innerHTML=fbHTML(c.fb);
+  ctl.querySelector('#fbn').onclick=()=>{snd('click');go(c.next)};setTimeout(()=>ctl.scrollIntoView({block:'start',behavior:'smooth'}),100)};
+ if(n.type==='chat'&&c.reply){const ctl=$('#stage .ctl');ctl.innerHTML='';addMsg(['you',c.reply]).then(()=>setTimeout(fbRun,500))}
+ else if(n.type==='chat'&&!c.reply){fbRun()}
+ else{$('#beats').insertAdjacentHTML('beforeend',`<div class="b say me"><div class="m">${av('you','n')}</div><div class="tx"><small>${TX(NAMES.you)}</small>${TX(c.t)}</div></div>`);fbRun()}}
+const FBI=[['why','מה הוביל לבחירה הזאת?','q'],['gain','מה זה נותן עכשיו?','star'],['cost','מה עלול לקרות בהמשך?','clock'],['others','איך אחרים אולי חווים את זה?','eye'],['alt','מה עוד אפשר היה לעשות?','fork']];
+function fbHTML(fb){return `<div class="panel"><h3>רגע לחשוב</h3><p style="color:#55666b;font-size:15px">לא נכון ולא לא נכון. רק מבט מקרוב על מה שבחרת.</p><div class="fb">${FBI.map(([k,l,g])=>`<div>${gl(g,'#a2401f')}<p style="margin:0"><b>${l}</b><span>${TX(fb[k])}</span></p></div>`).join('')}</div><button class="btn" id="fbn">להמשיך בסיפור</button></div>`}
+
+/* chat */
+function phoneHTML(n){return `<div class="phone"><div class="ph-h"><div class="gav">${n.av?av(n.av,'n'):esc(n.group.trim()[0])}</div><div><b>${TX(n.group)}</b><small>${TX(n.sub||'')}</small></div></div><div class="ph-b" id="phb"></div><div class="ph-f">הקלדת הודעה...</div></div><div class="ctl"><button class="skip" id="skip">להציג את כל ההודעות</button></div>`}
+function msgHTML(m){const[w,t,o]=m;
+ if(w==='sys')return `<div class="msg sys">${TX(t)}</div>`;
+ if(w==='t')return `<div class="msg th"><small>המחשבות שלך</small>${TX(t)}</div>`;
+ const img=o&&o.img?`<div class="img">${photo(o.pic)}<em>${TX(o.img)}</em></div>`:'';
+ return `<div class="msg ${w==='you'?'me':''}">${w==='you'?'':`<small style="color:${look(w).shirt==='#ffd166'?'#b07d00':look(w).shirt}">${TX(NAMES[w])}</small>`}${TX(t)}${img}</div>`}
+function photo(k){if(k==='court')return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#f4a45f"/><rect y="78" width="160" height="42" fill="#d9773a"/><path d="M0 92h160" stroke="#fff" stroke-width="2"/><rect x="128" y="10" width="4" height="70" fill="#555"/><rect x="112" y="14" width="26" height="18" fill="#fff" stroke="#555"/><circle cx="122" cy="36" r="6" fill="none" stroke="#e4572e" stroke-width="2"/><g transform="translate(8 40) scale(.55)">${av('bff','l').replace('<svg ','<svg width="100" height="100" ')}</g><g transform="translate(58 42) scale(.55)">${av('ron','h').replace('<svg ','<svg width="100" height="100" ')}</g><circle cx="104" cy="62" r="8" fill="#e4572e"/><path d="M96 62h16M104 54v16" stroke="#7a2e14" stroke-width="1.2"/></svg>`;return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#b8d8a8"/><rect y="80" width="160" height="40" fill="#c99a6b"/><g transform="translate(52 30) rotate(-28 30 40) scale(.6)">${av('friend','o').replace('<svg ','<svg width="100" height="100" ')}</g><path d="M20 30l8 6M130 26l-8 8" stroke="#fff" stroke-width="3"/></svg>`}
+let skipAll=false;
+async function addMsg(m,instant){const b=$('#phb');if(!b)return;
+ if(!instant&&!skipAll&&m[0]!=='you'&&m[0]!=='sys'&&m[0]!=='t'){b.insertAdjacentHTML('beforeend','<div class="typing"><i></i><i></i><i></i></div>');b.scrollTop=b.scrollHeight;const r=RUN;await wait(650+Math.min(900,(m[1]||'').length*14));if(r!==RUN)return;b.querySelector('.typing')&&b.querySelector('.typing').remove()}
+ else if(!instant&&!skipAll){const r=RUN;await wait(m[0]==='t'?700:350);if(r!==RUN)return}
+ b.insertAdjacentHTML('beforeend',msgHTML(m));if(!instant)snd('msg');b.scrollTop=b.scrollHeight}
+async function chat(n,cont){const st=$('#stage'),r=RUN;skipAll=false;
+ if(!cont){st.innerHTML=phoneHTML(n);PHONE={group:n.group};
+  if(n.prev){for(const m of N(n.prev).msgs.map(beat).filter(Boolean))await addMsg(m,true)}}
+ else st.insertAdjacentHTML('beforeend','<div class="ctl"><button class="skip" id="skip">להציג את כל ההודעות</button></div>');
+ const sk=$('#skip');if(sk)sk.onclick=()=>{skipAll=true};
+ st.querySelector('.phone').scrollIntoView({block:'start',behavior:'smooth'});
+ for(const m of n.msgs.map(beat).filter(Boolean)){await addMsg(m);if(r!==RUN)return}
+ if(r!==RUN)return;const ctl=st.querySelector('.ctl');
+ if(n.choices)return choices(n,ctl);
+ ctl.innerHTML=`<button class="btn tapnext" id="nx">המשך</button>`;$('#nx').onclick=()=>{snd('click');go(n.next)};$('#nx').scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+/* sort */
+const SORTL={fact:'עובדה',interp:'פרשנות',guess:'השערה'};
+function sortN(n){const st=$('#stage');let done=0,right=0;
+ st.innerHTML=`<div class="panel"><h3>${TX(n.title)}</h3><p>${TX(n.intro)}</p><div class="legend"><div><b>עובדה</b>משהו שקרה ואפשר לראות או להוכיח.</div><div><b>פרשנות</b>ההסבר שאני נותן/ת למה שקרה.</div><div><b>השערה</b>ניחוש על מה שעוד יקרה.</div></div>${n.items.map((it,i)=>`<div class="sortItem" data-i="${i}"><div>״${TX(it.t)}״</div><div class="opts">${Object.keys(SORTL).map(k=>`<button class="opt" data-k="${k}">${SORTL[k]}</button>`).join('')}</div></div>`).join('')}<div id="sOut"></div></div>`;
+ st.querySelectorAll('.sortItem').forEach(el=>{const it=n.items[+el.dataset.i];el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;snd('pick');done++;
+  const ok=b.dataset.k===it.a;if(ok)right++;b.classList.add('sel');el.querySelector(`[data-k="${it.a}"]`).classList.add('good');
+  el.insertAdjacentHTML('beforeend',`<div class="res"><b>${ok?'בדיוק.':`זו בעיקר ${SORTL[it.a]}.`}</b> ${TX(it.why)}</div>`);
+  if(done===n.items.length){badge('facts');skill('facts');$('#sOut').innerHTML=`<div class="res" style="background:#0c3640;color:#fff;margin-top:14px"><b style="color:var(--sun)">מה גילינו?</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">חזרה לסיפור</button></p>`;$('#nx').onclick=()=>{snd('click');go(n.next)};$('#sOut').scrollIntoView({block:'nearest',behavior:'smooth'})}})})}
+
+/* detective */
+function detect(n){const st=$('#stage'),sel=new Set();
+ st.innerHTML=`<div class="panel"><div style="display:flex;gap:12px;align-items:center"><div style="width:72px;flex:none">${av(n.who,'s')}</div><div><h3>${TX(n.title)}</h3><p style="margin:0">${TX(n.intro)}</p></div></div><div class="clues">${n.clues.map((c,i)=>`<div class="clue" style="animation-delay:${i*180}ms">${gl('lens','#0c3640')}<span>${TX(c)}</span></div>`).join('')}</div><b>אילו רגשות אפשריים?</b><div class="chipset">${n.emo.map(e=>`<button class="opt" data-e="${e}" aria-pressed="false">${e}</button>`).join('')}</div><button class="btn" id="chk" disabled style="opacity:.5">לבדוק</button><div id="dOut"></div></div>`;
+ st.querySelectorAll('.chipset .opt').forEach(b=>b.onclick=()=>{if(st.dataset.lock)return;snd('click');const e=b.dataset.e;sel.has(e)?sel.delete(e):sel.add(e);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.has(e));const k=$('#chk');k.disabled=!sel.size;k.style.opacity=sel.size?1:.5});
+ $('#chk').onclick=()=>{st.dataset.lock=1;snd('pick');st.querySelectorAll('.chipset .opt').forEach(b=>{if(n.fit.includes(b.dataset.e))b.classList.add('fit')});
+  badge('detect');skill('emotions','empathy');
+  const hit=[...sel].filter(e=>n.fit.includes(e));
+  $('#chk').remove();
+  $('#dOut').innerHTML=`<div class="res" style="margin-top:12px">${hit.length?`<b>זיהית רמזים ל${hit.join(', ')}.</b> `:''}בצהוב: רגשות שהרמזים מתאימים להם. ${TX(n.reveal)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">${n.btn?TX(n.btn):'לגשת אל'+T('{יו|יה}')}</button></p>`;
+  $('#nx').onclick=()=>{snd('click');delete st.dataset.lock;go(n.next)};$('#dOut').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+
+/* match */
+function match(n){const st=$('#stage');let done=0;
+ st.innerHTML=`<div class="panel"><h3>${TX(n.title)}</h3><p>${TX(n.intro)}</p>${n.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><div class="who"><div class="m">${av(r.who,'t')}</div>${TX(NAMES[r.who])}</div><q>${TX(r.th)}</q><div class="chipset">${r.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div></div>`).join('')}<div id="mOut"></div></div>`;
+ st.querySelectorAll('.mrow').forEach(el=>{const r=n.rows[+el.dataset.i];el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;done++;snd('pick');b.classList.add('sel');el.querySelector(`[data-o="${r.best}"]`).classList.add('good');
+  el.insertAdjacentHTML('beforeend',`<div class="res">${b.dataset.o===r.best?'<b>נראה מתאים.</b>':`<b>אפשרי.</b> אבל מה שנראה מסתתר כאן הוא בעיקר ${r.best}.`} <b>ומה זה גרם ${r.who==='maya'?'לה':'לו'} לעשות?</b> ${TX(r.act)}</div>`);
+  if(done===n.rows.length){badge('match');skill('pov','emotions');$('#mOut').innerHTML=`<div class="res" style="background:#0c3640;color:#fff;margin-top:14px"><b style="color:var(--sun)">שווה לזכור:</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">לסוף הסיפור</button></p>`;$('#nx').onclick=()=>{snd('click');go(n.next)};$('#mOut').scrollIntoView({block:'nearest',behavior:'smooth'})}})})}
+
+/* build: sentence completion */
+function build(n){const st=$('#stage'),picks=[];
+ st.innerHTML=`<div class="panel"><h3>${TX(n.title)}</h3><p>${TX(n.intro)}</p>${n.slots.map((s,i)=>`<div class="sortItem" data-i="${i}"><b style="font-size:18px">${TX(s.lead)}</b><div class="opts">${s.opts.map((o,j)=>`<button class="opt" data-j="${j}">${TX(o.t)}</button>`).join('')}</div></div>`).join('')}<div id="bOut"></div></div>`;
+ const lead=s=>T(s.lead).replace('...','');
+ st.querySelectorAll('.sortItem').forEach(el=>{const i=+el.dataset.i,sl=n.slots[i];el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;snd('pick');const o=sl.opts[+b.dataset.j];picks[i]=o;b.classList.add('sel');
+  sl.opts.forEach((x,j)=>{if(x.ok)el.querySelector(`[data-j="${j}"]`).classList.add('good')});
+  el.insertAdjacentHTML('beforeend',`<div class="res"><b>${o.ok?'זה עובד.':'שווה לשים לב:'}</b> ${TX(o.why)}</div>`);
+  if(picks.filter(Boolean).length===n.slots.length){badge('imsg');skill('comm');
+   const part=(s,t)=>{const l=lead(s);return l+(/כש$/.test(l)?'':' ')+T(t)};
+   const mine=n.slots.map((s,k)=>part(s,picks[k].t)).join(', ')+'.';
+   const best=n.slots.map(s=>part(s,s.opts.find(x=>x.ok).t)).join(', ')+'.';
+   const allOk=picks.every(p=>p.ok);
+   $('#bOut').innerHTML=`<div class="res" style="margin-top:14px"><b>המשפט שבנית:</b><div class="sayline" style="background:#0c3640;color:#fff;margin-top:6px">״${esc(mine)}״</div>${allOk?'':`<b style="display:block;margin-top:10px">גרסה שמתארת בלי להאשים:</b><div class="sayline" style="background:#bdeedd;margin-top:6px">״${esc(best)}״</div>`}</div><div class="res" style="background:#0c3640;color:#fff;margin-top:10px"><b style="color:var(--sun)">שווה לזכור:</b> ${TX(n.outro)}</div><p style="text-align:center;margin-top:14px"><button class="btn" id="nx">לשיחה</button></p>`;
+   $('#nx').onclick=()=>{snd('click');go(n.next)};$('#bOut').scrollIntoView({block:'nearest',behavior:'smooth'})}})})}
+
+/* ending */
+function endDone(n){snd('end');const c=CHD(),st=chState(c.id);
+ if(!st.ends.includes(n.end))st.ends.push(n.end);
+ const firstDone=!Object.values(S.ch).some(x=>x.done);st.done=1;
+ if(firstDone)badge('first');
+ if(st.ends.length>=2)badge('two');
+ if(st.ends.length>=Object.keys(c.data.endings).length)badge('all');
+ P.end=n.end;S.cur=null;save();
+ $('#ctl').innerHTML=`<button class="btn sun tapnext" id="tk">מה אני לוקח/ת איתי?</button>`;$('#tk').onclick=()=>{snd('click');takeaway()}}
+function takeaway(){const c=CHD(),tk=c.take[P.end],st=chState(c.id),ex=c.extra?c.extra(P.F):'';
+ $('#takeBody').innerHTML=`<div class="endhead"><small>תחנה ${c.id} · הסוף שהגעת אליו</small><h2>${TX(c.data.endings[P.end])}</h2><div style="width:110px;margin:0 auto">${av('you',P.F.trust>=2?'h':'t')}</div></div>
+ <div class="tk">
+  <div class="box"><h3>מה קרה בעקבות הבחירות שלך</h3><ul>${P.log.map(l=>`<li>${TX(l)}</li>`).join('')}</ul></div>
+  <div class="box big"><h3>התובנה</h3><p>${TX(tk.insight)}</p></div>
+  ${ex?`<div class="box"><h3>ועוד משהו מהדרך שלך</h3><p style="margin:0">${TX(ex)}</p></div>`:''}
+  <div class="box"><h3>לקח לחיים</h3><p style="margin:0">${TX(tk.lesson)}</p></div>
+  <div class="box"><h3>משפט שאפשר להשתמש בו</h3><div class="sayline">״${TX(tk.say)}״</div></div>
+  <div class="box"><h3>שאלה בשבילך</h3><p style="margin:0">${TX(tk.q)}</p><textarea aria-label="מקום לחשוב בכתב" placeholder="אפשר לכתוב כאן. מה שתכתבו לא נשמר ולא נשלח לשום מקום."></textarea></div>
+  <div class="box"><h3>מכונת הזמן</h3><p style="margin:0 0 10px;color:var(--soft)">חזרו לנקודת החלטה, בחרו אחרת וגלו לאן הסיפור הולך.</p><div class="tm">${P.dec.map((d,i)=>`<button data-i="${i}">${gl('clock','currentColor')}<span><b>${esc(d.title)}</b><small>בחרת: ${TX(d.choice)}</small></span></button>`).join('')}</div></div>
+  <div class="box"><h3>הסופים בפרק הזה</h3><div class="endsgrid">${Object.entries(c.data.endings).map(([k,v])=>`<span class="${st.ends.includes(k)?'got':''}">${st.ends.includes(k)?TX(v):'סוף שעוד לא גילית'}</span>`).join('')}</div></div>
+  <div class="acts"><button class="btn" id="again">לשחק שוב מההתחלה</button><button class="btn alt" id="backMap">למפת המסע</button></div>
+ </div>`;
+ $('#takeBody').querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{snd('pick');const d=P.dec[+b.dataset.i];
+  P.F=clone(d.F);P.log=clone(d.log);P.dec=P.dec.slice(0,+b.dataset.i);P.tm=true;skill('repair');PHONE=null;show('play');go(d.node)});
+ $('#again').onclick=()=>{snd('click');startCh(c.id)};$('#backMap').onclick=()=>{snd('click');openMap()};
+ show('take')}
+
+/* journey */
+function openJourney(){paintMute();const done=CHAPTERS.filter(c=>S.ch[c.id]&&S.ch[c.id].done).length,mx=Math.max(4,...SKILLS.map(s=>S.skills[s.id]||0));
+ $('#jBody').innerHTML=`<h2>${done===10?'סיימת את כל המסע!':'המיומנויות שתרגלת'}</h2><p class="intro">אין כאן ציונים ואין השוואה לאחרים. רק תמונה של מה שתרגלת עד עכשיו.</p>
+ <div class="skills">${SKILLS.map(s=>{const v=S.skills[s.id]||0;return `<div class="sk"><b>${s.t}</b><div class="bar"><i style="width:${v/mx*100}%"></i></div><em>${v?`תרגלת ${v} פעמים`:'עוד לא'}</em></div>`}).join('')}</div>
+ <h2>תגים</h2><div class="badges">${BADGES.map(b=>`<div class="bdg ${S.badges[b.id]?'':'off'}">${badgeArt(b)}<b>${TX(b.t)}</b><small>${TX(b.d)}</small></div>`).join('')}</div>`;
+ show('journey')}
+
+/* boot */
+paintMute();
+show('intro');
+}
+</script>
+</body>
+</html>
