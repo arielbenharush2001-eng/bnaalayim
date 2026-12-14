@@ -269,6 +269,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .modal.on{display:grid}
 .modal .panel{max-width:440px;width:100%}
 .modal input{width:100%;min-height:48px;border-radius:12px;border:2px solid #0c364033;padding:8px 12px;font:16px Rubik;margin:8px 0}
+.modal input,.modal select{background:#fff;color:#1d2a30;color-scheme:light}
 .modal .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;margin-top:10px}
 .modal .btn.alt{color:var(--cink);box-shadow:inset 0 0 0 2px #0c364033}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 60px));visibility:hidden;background:var(--card);color:var(--cink);border-radius:20px;padding:10px 18px 10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0007;z-index:60;transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 24px)}
@@ -2360,7 +2361,9 @@ document.querySelectorAll('#setup .pick button').forEach(b=>b.onclick=()=>{S.g=b
 
 /* ===== map ===== */
 const chState=id=>S.ch[id]||(S.ch[id]={done:0,ends:[]});
-const unlocked=id=>id===1||S.unlock||!!(S.ch[id-1]&&S.ch[id-1].done);
+const unlocked=id=>id===1||S.unlock||id<=(S.upto||1)||!!(S.ch[id-1]&&S.ch[id-1].done);
+const OPENKEYS={2:'jhwyg',3:'cvdvd',4:'ayeg8',5:'v6epr',6:'fpumn',7:'wzqsp',8:'2ngfc',9:'tfntu',10:'rjgw4'};
+try{const m=location.hash.match(/^#open-([a-z0-9]+)$/);if(m){const n=+Object.keys(OPENKEYS).find(k=>OPENKEYS[k]===m[1]);if(n){S.upto=Math.max(S.upto||1,n);save()}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}catch(e){}
 function openMap(){paintMute();
  const done=CHAPTERS.filter(c=>S.ch[c.id]&&S.ch[c.id].done).length;
  $('#meAv').innerHTML=av('you','h');
@@ -2385,9 +2388,9 @@ function pickCh(id){snd('click');const c=CHAPTERS.find(x=>x.id===id);
 $('#journeyBtn').onclick=()=>{snd('click');openJourney()};
 $('#swapG').onclick=()=>{snd('click');openSetup()};
 $('#resetBtn').onclick=()=>modal(`<h3>להתחיל הכול מחדש?</h3><p>כל ההתקדמות, התגים והסופים שגילית יימחקו מהמכשיר הזה. אי אפשר לבטל את זה.</p><div class="row"><button class="btn" id="mYes">כן, למחוק ולהתחיל מחדש</button><button class="btn alt" id="mNo">ביטול</button></div>`)||($('#mYes').onclick=()=>{S=fresh();save();closeModal();show('intro')},$('#mNo').onclick=closeModal);
-$('#teachBtn').onclick=()=>{modal(`<h3>כניסת מורה</h3><p>הקלד/י את קוד המורה כדי לפתוח את כל התחנות במכשיר הזה (למשל, כדי לשלוח את הכיתה ישר לפרק מסוים).</p><form id="tf"><input id="tc" autocomplete="off" aria-label="קוד מורה"><div class="row"><button class="btn" type="submit">פתיחה</button><button class="btn alt" type="button" id="tx">ביטול</button></div><p id="tm" style="color:#a2401f"></p></form>${S.unlock?'<p><button class="btn alt" id="tl" type="button">לנעול שוב את התחנות</button></p>':''}`);
- $('#tx').onclick=closeModal;if($('#tl'))$('#tl').onclick=()=>{S.unlock=false;save();closeModal();openMap()};
- $('#tf').onsubmit=e=>{e.preventDefault();if($('#tc').value.trim()===CODE){S.unlock=true;save();closeModal();snd('badge');openMap()}else $('#tm').textContent='הקוד לא נכון. נסו שוב.'}};
+$('#teachBtn').onclick=()=>{modal(`<h3>כניסת מורה</h3><p>הקלד/י את קוד המורה, ובחר/י עד איזו תחנה לפתוח במכשיר הזה. התחנות שאחריה ייפתחו רק לפי הסדר, אחרי שמסיימים את הקודמת.</p><form id="tf"><input id="tc" autocomplete="off" aria-label="קוד מורה" placeholder="קוד מורה"><label style="display:block;font-weight:700;margin-top:6px" for="tu">לפתוח עד תחנה:</label><select id="tu" style="width:100%;min-height:48px;border-radius:12px;border:2px solid #0c364033;padding:8px 12px;font:16px Rubik;margin:6px 0">${CHAPTERS.slice(1).map(c=>`<option value="${c.id}">${c.id}. ${esc(c.title)}</option>`).join('')}</select><div class="row"><button class="btn" type="submit">פתיחה</button><button class="btn alt" type="button" id="tx">ביטול</button></div><p id="tm" style="color:#a2401f"></p></form>${(S.unlock||(S.upto||1)>1)?'<p><button class="btn alt" id="tl" type="button">לבטל את הפתיחה של המורה</button></p>':''}`);
+ $('#tx').onclick=closeModal;if($('#tl'))$('#tl').onclick=()=>{S.unlock=false;S.upto=1;save();closeModal();openMap()};
+ $('#tf').onsubmit=e=>{e.preventDefault();if($('#tc').value.trim()===CODE){S.unlock=false;S.upto=+$('#tu').value;save();closeModal();snd('badge');openMap()}else $('#tm').textContent='הקוד לא נכון. נסו שוב.'}};
 [$('#toMap'),$('#toMap2'),$('#toMap3')].forEach(b=>b.onclick=()=>{snd('click');RUN++;openMap()});
 
 /* ===== play engine ===== */
